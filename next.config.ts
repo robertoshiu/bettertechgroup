@@ -6,8 +6,9 @@ const nextConfig: NextConfig = {
   basePath: "/bettertechgroup",
   trailingSlash: true,
   images: {
-    // 靜態匯出不支援 Next.js 圖片最佳化伺服器，直接輸出原始檔
-    unoptimized: true,
+    // 靜態匯出無圖片最佳化伺服器；自訂 loader 為 /public 資源補上 basePath
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
   },
 };
 

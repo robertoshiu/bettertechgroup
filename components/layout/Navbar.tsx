@@ -37,9 +37,9 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* 桌面導覽 */}
+        {/* 桌面導覽（「聯絡我們」由右側 CTA 按鈕呈現，導覽列不重複） */}
         <nav className="hidden items-center gap-7 md:flex" aria-label="主選單">
-          {nav.map((item) =>
+          {nav.filter((item) => item.href !== "/contact").map((item) =>
             item.href === "/equipment" ? (
               <div key={item.href} className="group relative">
                 <Link

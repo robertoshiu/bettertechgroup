@@ -39,7 +39,7 @@ export default function Footer() {
           <p className="mb-3 text-xs tracking-[0.2em] text-accent">聯絡</p>
           <a
             href={site.phoneHref}
-            className="font-latin text-sm text-muted transition-colors hover:text-body"
+            className="block font-latin text-sm text-muted transition-colors hover:text-body"
           >
             {site.phone}
           </a>
