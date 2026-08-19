@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
     loader: "custom",
     loaderFile: "./lib/image-loader.ts",
   },
+  experimental: {
+    // 多個 root layout（app/(zh-tw)、app/[lang]）無單一 layout 可組出全域 404，
+    // 改用 app/global-not-found.tsx 直接輸出完整文件
+    globalNotFound: true,
+  },
 };
 
 export default nextConfig;

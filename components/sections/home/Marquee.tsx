@@ -3,9 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 /** Hero 底部五大服務關鍵字跑馬燈（DESIGN_SPEC.md §4.1） */
-const items = ["採購", "拆裝機運送", "技術導入", "人才培訓", "AI 應用"] as const;
-
-function Row() {
+function Row({ items }: { items: string[] }) {
   return (
     <div className="flex shrink-0 items-center">
       {items.map((item) => (
@@ -20,7 +18,7 @@ function Row() {
   );
 }
 
-export default function Marquee() {
+export default function Marquee({ items }: { items: string[] }) {
   const reduceMotion = useReducedMotion();
   return (
     <div className="overflow-hidden" aria-hidden>
@@ -29,8 +27,8 @@ export default function Marquee() {
         animate={reduceMotion ? undefined : { x: ["0%", "-50%"] }}
         transition={{ duration: 24, ease: "linear", repeat: Infinity }}
       >
-        <Row />
-        <Row />
+        <Row items={items} />
+        <Row items={items} />
       </motion.div>
     </div>
   );

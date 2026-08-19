@@ -1,16 +1,13 @@
-import type { Metadata } from "next";
 import Image from "next/image";
-import { site } from "@/content/site";
+import { getContent } from "@/content";
 import { FadeUp } from "@/lib/motion";
+import type { Locale } from "@/lib/i18n";
 import ContactForm from "@/components/sections/contact/ContactForm";
 
-export const metadata: Metadata = {
-  title: "聯絡我們",
-  description:
-    "聯絡倍特爾科技集團：設備採購、拆裝機運送、技術導入、人才培訓與 AI 應用詢價。香港九龍佐敦佐敦道5號至秀商業大廈10樓。",
-};
+export default function ContactPage({ locale }: { locale: Locale }) {
+  const { site, ui } = getContent(locale);
+  const t = ui.contact;
 
-export default function ContactPage() {
   return (
     <>
       {/* Hero（pt 補償 fixed navbar 72px） */}
@@ -18,13 +15,13 @@ export default function ContactPage() {
         <div className="mx-auto max-w-[1200px] px-6 py-20 md:py-28">
           <FadeUp>
             <p className="mb-3 font-latin text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              Contact
+              {t.heroEyebrow}
             </p>
             <h1 className="text-3xl font-bold leading-tight md:text-[44px]">
-              聯絡我們
+              {t.heroTitle}
             </h1>
             <p className="mt-6 max-w-2xl leading-relaxed text-muted">
-              無論是設備採購評估、拆裝機運送報價，或是技術導入與培訓需求，都歡迎直接與我們聯繫。
+              {t.heroDesc}
             </p>
           </FadeUp>
         </div>
@@ -36,7 +33,7 @@ export default function ContactPage() {
           <FadeUp>
             <div className="rounded-xl border border-line bg-surface p-8 md:p-10">
               <p className="font-latin text-xs uppercase tracking-[0.2em] text-accent">
-                Contact Info
+                {t.infoEyebrow}
               </p>
               <h2 className="mt-3 text-xl font-bold">{site.nameZh}</h2>
               <p className="mt-1 font-latin text-xs leading-relaxed tracking-wider text-muted">
@@ -44,14 +41,16 @@ export default function ContactPage() {
               </p>
               <dl className="mt-8 space-y-6 text-sm">
                 <div>
-                  <dt className="text-xs tracking-[0.2em] text-muted">地址</dt>
+                  <dt className="text-xs tracking-[0.2em] text-muted">
+                    {t.labelAddress}
+                  </dt>
                   <dd className="mt-2 leading-relaxed">
                     <address className="not-italic">{site.address}</address>
                   </dd>
                 </div>
                 <div>
                   <dt className="text-xs tracking-[0.2em] text-muted">
-                    手機
+                    {t.labelPhone}
                   </dt>
                   <dd className="mt-2">
                     <a
@@ -64,7 +63,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <dt className="text-xs tracking-[0.2em] text-muted">
-                    信箱
+                    {t.labelEmail}
                   </dt>
                   <dd className="mt-2">
                     <a
@@ -79,7 +78,7 @@ export default function ContactPage() {
             </div>
           </FadeUp>
           <FadeUp>
-            <ContactForm />
+            <ContactForm ui={t.form} email={site.email} />
           </FadeUp>
         </div>
       </section>
@@ -91,22 +90,23 @@ export default function ContactPage() {
             <FadeUp>
               <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-line">
                 <Image
-                  src="/media/m-contact-01.webp"
-                  alt="佐敦據點地圖意象"
+                  src="/media/m-about-03.webp"
+                  alt={t.mapImageAlt}
                   fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover"
                 />
               </div>
             </FadeUp>
             <FadeUp>
               <p className="font-latin text-xs uppercase tracking-[0.2em] text-accent">
-                Location — Jordan, Kowloon
+                {t.directionsEyebrow}
               </p>
-              <h2 className="mt-3 text-2xl font-bold">交通說明</h2>
+              <h2 className="mt-3 text-2xl font-bold">{t.directionsTitle}</h2>
               <p className="mt-4 leading-relaxed text-muted">
-                據點位於香港九龍佐敦，搭乘港鐵荃灣線至
-                <span className="text-body">佐敦站</span>
-                下車後步行約 5 分鐘即可抵達至秀商業大廈。
+                {t.directionsBefore}
+                <span className="text-body">{t.directionsStation}</span>
+                {t.directionsAfter}
               </p>
               <p className="mt-4 text-sm leading-relaxed text-muted">
                 {site.address}

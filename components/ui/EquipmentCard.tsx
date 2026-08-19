@@ -1,18 +1,30 @@
 import Link from "next/link";
 import Image from "next/image";
 import Chip from "./Chip";
-import type { EquipmentSegment } from "@/content/equipment";
+import type { CommonUi, EquipmentSegment } from "@/content/types";
+import { fmt, localePath, type Locale } from "@/lib/i18n";
 
-export default function EquipmentCard({ seg }: { seg: EquipmentSegment }) {
+export default function EquipmentCard({
+  seg,
+  locale,
+  ui,
+}: {
+  seg: EquipmentSegment;
+  locale: Locale;
+  ui: CommonUi;
+}) {
   return (
     <Link
-      href={`/equipment/${seg.slug}`}
+      href={localePath(locale, `/equipment/${seg.slug}`)}
       className="group relative overflow-hidden rounded-xl border border-line bg-surface transition-transform hover:-translate-y-1"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-ink">
         <Image
           src={seg.image}
-          alt={`${seg.nameZh}（${seg.nameEn}）設備情境圖`}
+          alt={fmt(ui.segmentImageAlt, {
+            nameZh: seg.nameZh,
+            nameEn: seg.nameEn,
+          })}
           fill
           sizes="(min-width: 768px) 33vw, 100vw"
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -27,7 +39,7 @@ export default function EquipmentCard({ seg }: { seg: EquipmentSegment }) {
           </span>
         </h3>
         <p className="mt-2 text-sm text-muted">
-          {seg.brands.map((b) => b.name).join("・")}
+          {seg.brands.map((b) => b.name).join(ui.brandSeparator)}
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           {seg.ai.slice(0, 2).map((a) => (
@@ -35,7 +47,7 @@ export default function EquipmentCard({ seg }: { seg: EquipmentSegment }) {
           ))}
         </div>
         <p className="mt-4 text-sm text-accent opacity-0 transition-opacity group-hover:opacity-100">
-          查看詳情 →
+          {ui.segmentCardCta}
         </p>
       </div>
       {/* hover 時底部浮現虹彩線 */}

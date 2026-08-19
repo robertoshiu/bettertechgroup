@@ -1,14 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { nav, site } from "@/content/site";
-import { equipmentSegments } from "@/content/equipment";
+import type {
+  EquipmentSegment,
+  NavItem,
+  NavUi,
+  SiteContent,
+} from "@/content/types";
+import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
+import { localePath, type Locale } from "@/lib/i18n";
 
-export default function Navbar() {
+export default function Navbar({
+  locale,
+  nav,
+  segments,
+  site,
+  ui,
+}: {
+  locale: Locale;
+  nav: NavItem[];
+  segments: EquipmentSegment[];
+  site: SiteContent;
+  ui: NavUi;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -17,6 +36,33 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+
+    const mql = window.matchMedia("(min-width: 768px)");
+    const onMqlChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setOpen(false);
+    };
+    mql.addEventListener("change", onMqlChange);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      mql.removeEventListener("change", onMqlChange);
+    };
+  }, [open]);
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-ink/70 backdrop-blur-md transition-all ${
@@ -24,36 +70,60 @@ export default function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between px-6">
-        <Link href="/" className="flex items-center gap-3" aria-label="首頁">
+        <Link
+          href={localePath(locale, "/")}
+          className="group flex items-center gap-2 md:gap-3"
+          aria-label={ui.homeAriaLabel}
+        >
           <Image
             src="/brand/logo-192.png"
-            alt="倍特爾科技集團標誌"
-            width={36}
-            height={36}
-            className="rounded-full"
+            alt={ui.logoAlt}
+            width={40}
+            height={40}
+            priority
+            className="rounded-full ring-1 ring-white/10 transition-shadow group-hover:shadow-[0_0_18px_rgba(56,189,248,0.35)]"
           />
-          <span className="text-sm font-bold tracking-wide">
-            倍特爾科技 <span className="font-latin text-accent">BETTER</span>
+          <span className="text-sm font-bold leading-none tracking-wide">
+            {ui.brandFirst ? (
+              // 品牌字在前時，品牌字才是識別主體；窄螢幕改為隱藏後方的描述字
+              <>
+                <span className="font-latin text-accent">{site.brand}</span>
+                <span className="hidden sm:inline">
+                  {" "}
+                  {ui.wordmark}
+                </span>
+              </>
+            ) : (
+              <>
+                {ui.wordmark}{" "}
+                <span className="font-latin text-accent hidden sm:inline">
+                  {site.brand}
+                </span>
+              </>
+            )}
           </span>
         </Link>
 
         {/* 桌面導覽（「聯絡我們」由右側 CTA 按鈕呈現，導覽列不重複） */}
-        <nav className="hidden items-center gap-7 md:flex" aria-label="主選單">
+        <nav
+          className="hidden items-center gap-7 md:flex"
+          aria-label={ui.primaryMenuLabel}
+        >
           {nav.filter((item) => item.href !== "/contact").map((item) =>
             item.href === "/equipment" ? (
               <div key={item.href} className="group relative">
                 <Link
-                  href={item.href}
+                  href={localePath(locale, item.href)}
                   className="py-2 text-sm text-muted transition-colors hover:text-body"
                 >
                   {item.label}
                 </Link>
-                <div className="invisible absolute left-1/2 top-full w-64 -translate-x-1/2 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
+                <div className="invisible absolute left-1/2 top-full w-64 -translate-x-1/2 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   <ul className="rounded-xl border border-line bg-surface p-2 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
-                    {equipmentSegments.map((seg) => (
+                    {segments.map((seg) => (
                       <li key={seg.slug}>
                         <Link
-                          href={`/equipment/${seg.slug}`}
+                          href={localePath(locale, `/equipment/${seg.slug}`)}
                           className="flex items-baseline gap-2 rounded-lg px-3 py-2 text-sm text-muted hover:bg-line/50 hover:text-body"
                         >
                           <span className="font-latin text-xs text-accent">
@@ -70,27 +140,30 @@ export default function Navbar() {
             ) : (
               <Link
                 key={item.href}
-                href={item.href}
+                href={localePath(locale, item.href)}
                 className="text-sm text-muted transition-colors hover:text-body"
               >
                 {item.label}
               </Link>
             ),
           )}
+          <LanguageSwitcher current={locale} label={ui.languageSwitcher} />
           <Link
-            href="/contact"
+            href={localePath(locale, "/contact")}
             className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-body"
           >
-            聯絡我們
+            {ui.contactCta}
           </Link>
         </nav>
 
         {/* 行動版漢堡 */}
         <button
+          ref={buttonRef}
           className="flex h-10 w-10 items-center justify-center md:hidden"
           onClick={() => setOpen(!open)}
-          aria-label={open ? "關閉選單" : "開啟選單"}
+          aria-label={open ? ui.closeMenu : ui.openMenu}
           aria-expanded={open}
+          aria-controls="mobile-menu"
         >
           <span className="text-2xl leading-none">{open ? "✕" : "☰"}</span>
         </button>
@@ -99,20 +172,26 @@ export default function Navbar() {
       {/* 行動版抽屜 */}
       {open && (
         <nav
+          id="mobile-menu"
           className="border-t border-line bg-ink/95 px-6 py-4 backdrop-blur-md md:hidden"
-          aria-label="行動版主選單"
+          aria-label={ui.mobileMenuLabel}
         >
           {nav.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
+              href={localePath(locale, item.href)}
               onClick={() => setOpen(false)}
               className="block py-3 text-muted hover:text-body"
             >
               {item.label}
             </Link>
           ))}
-          <p className="pt-2 text-xs text-muted/60">{site.nameEn}</p>
+          <LanguageSwitcher
+            current={locale}
+            label={ui.languageSwitcher}
+            className="mt-2 border-t border-line/60 pt-4"
+          />
+          <p className="pt-4 text-xs text-muted/60">{site.nameEn}</p>
         </nav>
       )}
     </header>

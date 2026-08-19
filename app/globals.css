@@ -10,8 +10,25 @@
   --color-accent: #38bdf8; /* Accent Blue */
   --color-positive: #34d399; /* 數據正向指標 */
 
-  --font-sans: var(--font-noto-sans-tc), var(--font-inter), sans-serif;
-  --font-latin: var(--font-inter), var(--font-noto-sans-tc), sans-serif;
+  /* CJK 字型由 --font-cjk 決定（見下方 html[lang] 覆寫），未指定時回退繁中 */
+  --font-sans: var(--font-cjk, var(--font-noto-sans-tc)), var(--font-inter),
+    sans-serif;
+  --font-latin: var(--font-inter), var(--font-cjk, var(--font-noto-sans-tc)),
+    sans-serif;
+}
+
+/* 依 <html lang> 切換 CJK 字型；各語系 root layout 只掛上自己需要的字型變數 */
+html[lang="zh-Hans"] {
+  --font-cjk: var(--font-noto-sans-sc);
+}
+
+html[lang="ja"] {
+  --font-cjk: var(--font-noto-sans-jp);
+}
+
+/* 英文版以 Inter 為主，繁中字型僅作為公司中文名等 CJK 字元的回退 */
+html[lang="en"] {
+  --font-sans: var(--font-inter), var(--font-noto-sans-tc), sans-serif;
 }
 
 :root {

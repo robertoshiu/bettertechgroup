@@ -9,7 +9,7 @@ interface HeroVideoProps {
   className?: string;
 }
 
-/** Hero 背景影片：靜音循環自動播放；prefers-reduced-motion 時隱藏（顯示底層靜態圖） */
+/** Hero 背景影片：靜音循環自動播放；prefers-reduced-motion 時隱藏（顯示底層靜態圖），且 source 帶 media 條件使該情況下不下載影片 */
 export default function HeroVideo({ src, poster, className = "" }: HeroVideoProps) {
   return (
     <video
@@ -21,7 +21,11 @@ export default function HeroVideo({ src, poster, className = "" }: HeroVideoProp
       poster={`${BASE}${poster}`}
       aria-hidden="true"
     >
-      <source src={`${BASE}${src}`} type="video/mp4" />
+      <source
+        src={`${BASE}${src}`}
+        type="video/mp4"
+        media="(prefers-reduced-motion: no-preference)"
+      />
     </video>
   );
 }

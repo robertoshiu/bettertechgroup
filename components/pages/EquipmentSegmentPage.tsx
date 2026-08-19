@@ -1,47 +1,26 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { equipmentSegments } from "@/content/equipment";
-import { site } from "@/content/site";
+import { getContent } from "@/content";
 import SectionHeader from "@/components/layout/SectionHeader";
 import Button from "@/components/ui/Button";
 import Chip from "@/components/ui/Chip";
 import SegmentSpecTable from "@/components/sections/equipment/SegmentSpecTable";
 import SegmentPrevNext from "@/components/sections/equipment/SegmentPrevNext";
 import { FadeUp } from "@/lib/motion";
+import { fmt, localePath, type Locale } from "@/lib/i18n";
 
-const serviceFlow = ["採購", "拆裝機", "運送", "裝機", "驗收"] as const;
-
-function getSegment(slug: string) {
-  return equipmentSegments.find((s) => s.slug === slug);
-}
-
-export function generateStaticParams() {
-  return equipmentSegments.map((seg) => ({ segment: seg.slug }));
-}
-
-export async function generateMetadata({
-  params,
+export default function EquipmentSegmentPage({
+  locale,
+  slug,
 }: {
-  params: Promise<{ segment: string }>;
-}): Promise<Metadata> {
-  const { segment } = await params;
-  const seg = getSegment(segment);
-  if (!seg) return {};
-  return {
-    title: `${seg.nameZh} ${seg.nameEn}`,
-    description: `${seg.tagline} ${seg.description}`,
-  };
-}
-
-export default async function EquipmentSegmentPage({
-  params,
-}: {
-  params: Promise<{ segment: string }>;
+  locale: Locale;
+  slug: string;
 }) {
-  const { segment } = await params;
-  const seg = getSegment(segment);
+  const { site, equipmentSegments, ui } = getContent(locale);
+  const t = ui.equipmentSegment;
+
+  const seg = equipmentSegments.find((s) => s.slug === slug);
   if (!seg) notFound();
 
   const index = equipmentSegments.indexOf(seg);
@@ -58,7 +37,10 @@ export default async function EquipmentSegmentPage({
         <div className="absolute inset-0">
           <Image
             src={seg.image}
-            alt={`${seg.nameZh}（${seg.nameEn}）設備情境圖`}
+            alt={fmt(ui.common.segmentImageAlt, {
+              nameZh: seg.nameZh,
+              nameEn: seg.nameEn,
+            })}
             fill
             priority
             sizes="100vw"
@@ -71,10 +53,10 @@ export default async function EquipmentSegmentPage({
           <FadeUp>
             <p className="mb-4">
               <Link
-                href="/equipment"
+                href={localePath(locale, "/equipment")}
                 className="font-latin text-xs uppercase tracking-[0.2em] text-muted transition-colors hover:text-accent"
               >
-                ← 製程設備總覽
+                {t.backToIndex}
               </Link>
             </p>
             <p className="font-latin text-sm font-semibold text-accent">
@@ -97,7 +79,7 @@ export default async function EquipmentSegmentPage({
       <section className="border-b border-line">
         <div className="mx-auto max-w-[1200px] px-6 py-16 md:py-24">
           <FadeUp>
-            <SectionHeader eyebrow="Process" title="製程說明" />
+            <SectionHeader {...t.process} />
             <p className="max-w-3xl text-[17px] leading-[1.75] text-body">
               {seg.description}
             </p>
@@ -108,11 +90,7 @@ export default async function EquipmentSegmentPage({
       {/* 代理品牌 */}
       <section className="border-b border-line">
         <div className="mx-auto max-w-[1200px] px-6 py-16 md:py-24">
-          <SectionHeader
-            eyebrow="Brands"
-            title="代理品牌"
-            desc="日系原廠正式管道，銷售與維護一體服務。"
-          />
+          <SectionHeader {...t.brands} />
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {seg.brands.map((brand) => (
               <FadeUp key={brand.name}>
@@ -122,7 +100,7 @@ export default async function EquipmentSegmentPage({
                   </h3>
                   <p className="mt-2 text-sm text-muted">{brand.focus}</p>
                   <div className="mt-4">
-                    <Chip>銷售 / 維護</Chip>
+                    <Chip>{t.brandChip}</Chip>
                   </div>
                 </div>
               </FadeUp>
@@ -134,13 +112,9 @@ export default async function EquipmentSegmentPage({
       {/* 設備規格表（簡化示例版） */}
       <section className="border-b border-line">
         <div className="mx-auto max-w-[1200px] px-6 py-16 md:py-24">
-          <SectionHeader
-            eyebrow="Specifications"
-            title="設備規格表"
-            desc="各品牌主力機型類別概覽，完整規格隨報價提供。"
-          />
+          <SectionHeader {...t.specs} />
           <FadeUp>
-            <SegmentSpecTable seg={seg} />
+            <SegmentSpecTable seg={seg} ui={t.specTable} />
           </FadeUp>
         </div>
       </section>
@@ -148,11 +122,7 @@ export default async function EquipmentSegmentPage({
       {/* AI 整合 */}
       <section className="border-b border-line">
         <div className="mx-auto max-w-[1200px] px-6 py-16 md:py-24">
-          <SectionHeader
-            eyebrow="AI Integration"
-            title="AI 整合"
-            desc="對標 2024–2026 公開發表之代表模型，隨設備導入。"
-          />
+          <SectionHeader {...t.ai} />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {seg.ai.map((a) => (
               <FadeUp key={a.model}>
@@ -174,14 +144,10 @@ export default async function EquipmentSegmentPage({
       {/* 服務流程 */}
       <section className="border-b border-line">
         <div className="mx-auto max-w-[1200px] px-6 py-16 md:py-24">
-          <SectionHeader
-            eyebrow="Service Flow"
-            title="服務流程"
-            desc="從採購到驗收，單一窗口全程負責。"
-          />
+          <SectionHeader {...t.serviceFlow} />
           <FadeUp>
             <ol className="flex flex-col gap-4 sm:flex-row sm:items-stretch sm:gap-0">
-              {serviceFlow.map((step, i) => (
+              {t.serviceFlowSteps.map((step, i) => (
                 <li key={step} className="flex flex-1 items-center">
                   <div className="flex flex-1 items-center gap-4 rounded-xl border border-line bg-surface px-5 py-4">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line font-latin text-sm text-accent">
@@ -189,7 +155,7 @@ export default async function EquipmentSegmentPage({
                     </span>
                     <span className="font-medium">{step}</span>
                   </div>
-                  {i < serviceFlow.length - 1 && (
+                  {i < t.serviceFlowSteps.length - 1 && (
                     <span
                       className="mx-2 hidden text-muted sm:block"
                       aria-hidden
@@ -209,12 +175,12 @@ export default async function EquipmentSegmentPage({
         <div className="mx-auto max-w-[1200px] px-6 py-16 md:py-24">
           <FadeUp>
             <div className="border-wafer rounded-xl p-8 text-center md:p-12">
-              <h2 className="text-2xl font-bold md:text-3xl">
-                索取此段設備清單與報價
-              </h2>
+              <h2 className="text-2xl font-bold md:text-3xl">{t.cta.title}</h2>
               <p className="mx-auto mt-4 max-w-xl text-muted">
-                提供{seg.nameZh}（{seg.nameEn}
-                ）新機 / 中古機評估、規格確認與拆裝機運送報價，歡迎來信洽詢。
+                {fmt(t.cta.desc, {
+                  nameZh: seg.nameZh,
+                  nameEn: seg.nameEn,
+                })}
               </p>
               <div className="mt-8">
                 <Button href={`mailto:${site.email}`} external>
@@ -224,7 +190,12 @@ export default async function EquipmentSegmentPage({
             </div>
           </FadeUp>
           <FadeUp className="mt-12">
-            <SegmentPrevNext prev={prev} next={next} />
+            <SegmentPrevNext
+              prev={prev}
+              next={next}
+              locale={locale}
+              ui={t.prevNext}
+            />
           </FadeUp>
         </div>
       </section>

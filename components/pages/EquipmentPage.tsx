@@ -1,19 +1,16 @@
-import type { Metadata } from "next";
 import Image from "next/image";
-import { equipmentSegments } from "@/content/equipment";
+import { getContent } from "@/content";
 import SectionHeader from "@/components/layout/SectionHeader";
 import EquipmentCard from "@/components/ui/EquipmentCard";
 import HeroVideo from "@/components/ui/HeroVideo";
 import ProcessFlowNav from "@/components/sections/equipment/ProcessFlowNav";
 import { FadeUp } from "@/lib/motion";
+import type { Locale } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "製程設備",
-  description:
-    "倍特爾科技集團提供先進半導體九大主製程設備——黃光、蝕刻、CVD、烘烤、離子植入、CMP、水洗、檢測、掩模版——之採購、拆裝機運送與 AI 整合服務。",
-};
+export default function EquipmentPage({ locale }: { locale: Locale }) {
+  const { equipmentSegments, ui } = getContent(locale);
+  const t = ui.equipment;
 
-export default function EquipmentPage() {
   return (
     <>
       {/* Hero：pt 補償 fixed navbar 72px */}
@@ -21,7 +18,7 @@ export default function EquipmentPage() {
         <div className="absolute inset-0">
           <Image
             src="/media/m-eq-00.webp"
-            alt="晶圓廠全景意象"
+            alt={t.heroImageAlt}
             fill
             priority
             sizes="100vw"
@@ -34,14 +31,13 @@ export default function EquipmentPage() {
         <div className="relative mx-auto max-w-[1200px] px-6 py-24 md:py-32">
           <FadeUp>
             <p className="mb-3 font-latin text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              Equipment
+              {t.heroEyebrow}
             </p>
             <h1 className="text-4xl font-bold leading-tight md:text-[44px]">
-              九大主製程設備
+              {t.heroTitle}
             </h1>
             <p className="mt-6 max-w-2xl leading-relaxed text-muted">
-              從黃光到掩模版，我們代理日系原廠九大主製程設備，提供採購、拆裝機運送、維護與
-              AI 整合的一站式服務。
+              {t.heroDesc}
             </p>
           </FadeUp>
         </div>
@@ -50,13 +46,13 @@ export default function EquipmentPage() {
       {/* 製程流程導覽 */}
       <section className="border-b border-line">
         <div className="mx-auto max-w-[1200px] px-6 py-16 md:py-24">
-          <SectionHeader
-            eyebrow="Process Flow"
-            title="製程流程導覽"
-            desc="依先進製程順序排列，點擊任一節點深入了解該段設備與 AI 應用。"
-          />
+          <SectionHeader {...t.processFlow} />
           <FadeUp>
-            <ProcessFlowNav segments={equipmentSegments} />
+            <ProcessFlowNav
+              segments={equipmentSegments}
+              locale={locale}
+              label={t.processFlowNavLabel}
+            />
           </FadeUp>
         </div>
       </section>
@@ -64,15 +60,11 @@ export default function EquipmentPage() {
       {/* 九宮格卡片 */}
       <section>
         <div className="mx-auto max-w-[1200px] px-6 py-16 md:py-24">
-          <SectionHeader
-            eyebrow="Nine Segments"
-            title="設備總覽"
-            desc="每段設備皆對應代理品牌與對標 AI 模型，點擊卡片查看完整規格與服務。"
-          />
+          <SectionHeader {...t.segments} />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {equipmentSegments.map((seg) => (
               <FadeUp key={seg.slug}>
-                <EquipmentCard seg={seg} />
+                <EquipmentCard seg={seg} locale={locale} ui={ui.common} />
               </FadeUp>
             ))}
           </div>

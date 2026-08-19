@@ -183,17 +183,23 @@ A clean warehouse inspection scene: a semiconductor process tool covered in anti
 Professional rigging team moving a large semiconductor equipment crate in a cleanroom airlock, the tool secured on an air-ride pallet with shock-absorbing packaging, workers in cleanroom suits guiding it carefully, dark industrial setting with soft cyan safety lights, cinematic documentary style, photorealistic, 8k --ar 16:9
 ```
 
+目前頁面暫用 `/media/m-eq-00.webp`，待生成後放回。
+
 ### M-SVC-03 — 先進製程技術導入（16:9）
 
 ```
 Two engineers in cleanroom suits reviewing process recipe charts on a large wall-mounted monitor beside a lithography track tool, the screen showing abstract wafer maps and yield curves in cyan and green, dark cleanroom ambiance with rainbow wafer reflections, over-the-shoulder angle, no readable text on screen, photorealistic, 8k --ar 16:9
 ```
 
+目前頁面暫用 `/media/m-ai-02.webp`，待生成後放回。
+
 ### M-SVC-04 — 人才培訓（16:9）
 
 ```
 A small group of trainees in cleanroom suits gathered around an open semiconductor equipment module during a hands-on training session, an instructor pointing at internal components, tablets in hand, dark training bay with focused warm task lighting and cyan accents, documentary editorial style, photorealistic, 8k --ar 16:9
 ```
+
+目前頁面暫用 `/media/m-about-01.webp`，待生成後放回。
 
 ---
 
@@ -204,6 +210,8 @@ A small group of trainees in cleanroom suits gathered around an open semiconduct
 ```
 Evening cityscape of Jordan district Kowloon Hong Kong with dense neon-lit commercial buildings seen from a high floor, deep blue twilight sky, office windows glowing warm amber and cyan, slight aerial haze, cinematic minimal composition with calm negative space at top, photorealistic, 8k --ar 16:9
 ```
+
+目前頁面暫用 `/media/m-about-03.webp`，待生成後放回。
 
 ---
 
@@ -216,6 +224,8 @@ Dark navy-black banner composition, a rainbow-iridescent silicon wafer circle pl
 ```
 
 （上線前於左側以排版工具加上「倍特爾科技集團 BETTER」字樣與 logo.png。）
+
+目前由 `scripts/gen_og.py` 以 logo.png + 品牌字型排版產生，待實拍底圖生成後可改為底圖疊字。
 
 ### M-TEX-01 — 全域背景紋理（可平鋪）
 

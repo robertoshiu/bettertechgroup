@@ -1,14 +1,4 @@
-export interface EquipmentSegment {
-  slug: string;
-  no: string;
-  nameZh: string;
-  nameEn: string;
-  tagline: string;
-  description: string;
-  brands: { name: string; focus: string }[];
-  ai: { model: string; detail: string; result: string }[];
-  image: string;
-}
+import type { EquipmentSegment } from "./types";
 
 export const equipmentSegments: EquipmentSegment[] = [
   {

@@ -1,12 +1,4 @@
-export interface AiBenchmark {
-  domain: string;
-  model: string;
-  year: string;
-  architecture: string;
-  input: string;
-  metrics: string;
-  result: string;
-}
+import type { AiBenchmark } from "./types";
 
 export const aiBenchmarks: AiBenchmark[] = [
   {

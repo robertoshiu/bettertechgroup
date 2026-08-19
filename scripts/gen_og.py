@@ -1,0 +1,62 @@
+"""產生 Open Graph 分享圖 public/media/m-og-01.webp（1200×630）。
+
+版面：品牌底色 + 細網格（同 app/globals.css .bg-grid）、左側 logo.png、
+右側中文品牌名 + 英文全名 + 標語，底部一道虹彩漸層線（同 Footer）。
+中文字型取 scripts/fonts-src/ 的完整 Noto Sans TC（子集 woff2 缺字）。
+"""
+import os
+
+from PIL import Image, ImageDraw, ImageFont
+
+W, H = 1200, 630
+INK = "#0a0e17"  # app/globals.css --color-ink
+BODY = "#f3f4f6"  # --color-body
+MUTED = "#9ca3af"  # --color-muted
+ACCENT = "#38bdf8"  # --color-accent
+GRID = (56, 189, 248, 15)  # rgba(56,189,248,0.06)
+WAFER = ["#f59e0b", "#ef4444", "#8b5cf6", "#3b82f6", "#10b981"]  # --wafer-gradient
+
+FONT_BOLD = "scripts/fonts-src/NotoSansTC-Bold.otf"
+FONT_REG = "scripts/fonts-src/NotoSansTC-Regular.otf"
+OUT = "public/media/m-og-01.webp"
+
+canvas = Image.new("RGB", (W, H), INK)
+
+# 細網格紋理（48px，與 .bg-grid 同步）
+grid = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+gd = ImageDraw.Draw(grid)
+for x in range(0, W, 48):
+    gd.line([(x, 0), (x, H)], fill=GRID)
+for y in range(0, H, 48):
+    gd.line([(0, y), (W, y)], fill=GRID)
+canvas = Image.alpha_composite(canvas.convert("RGBA"), grid).convert("RGB")
+
+# 左側 logo（透明去背，直接貼上）
+logo = Image.open("logo.png").convert("RGBA").resize((300, 300), Image.LANCZOS)
+canvas.paste(logo, (96, (H - 300) // 2), logo)
+
+# 右側文字：中文品牌名 / 英文全名 / 標語
+draw = ImageDraw.Draw(canvas)
+text_x = 456
+name_zh = ImageFont.truetype(FONT_BOLD, 72)
+name_en = ImageFont.truetype(FONT_REG, 28)
+tagline = ImageFont.truetype(FONT_REG, 30)
+
+draw.text((text_x, 246), "倍特爾科技集團", font=name_zh, fill=BODY, anchor="ls")
+draw.text(
+    (text_x, 300),
+    "BETTER Science Technology Group",
+    font=name_en,
+    fill=ACCENT,
+    anchor="ls",
+)
+# 標語同 content/site.ts site.tagline
+draw.text((text_x, 372), "先進製程設備 × AI，一站到位", font=tagline, fill=MUTED, anchor="ls")
+
+# 底部虹彩漸層線（4px，同 Footer 頂線）
+bar = Image.new("RGB", (len(WAFER), 1))
+bar.putdata([tuple(int(c[i : i + 2], 16) for i in (1, 3, 5)) for c in WAFER])
+canvas.paste(bar.resize((W, 4), Image.BILINEAR), (0, H - 4))
+
+canvas.save(OUT, "WEBP", quality=90)
+print(f"{OUT} {canvas.size} {os.path.getsize(OUT) // 1024} KB")

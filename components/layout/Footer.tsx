@@ -1,7 +1,19 @@
 import Link from "next/link";
-import { nav, site } from "@/content/site";
+import Image from "next/image";
+import type { FooterUi, NavItem, SiteContent } from "@/content/types";
+import { fmt, localePath, type Locale } from "@/lib/i18n";
 
-export default function Footer() {
+export default function Footer({
+  locale,
+  nav,
+  site,
+  ui,
+}: {
+  locale: Locale;
+  nav: NavItem[];
+  site: SiteContent;
+  ui: FooterUi;
+}) {
   return (
     <footer className="border-t border-line">
       {/* 頂部虹彩細線 */}
@@ -12,21 +24,34 @@ export default function Footer() {
       />
       <div className="mx-auto grid max-w-[1200px] gap-10 px-6 py-14 md:grid-cols-3">
         <div>
-          <p className="font-bold">{site.nameZh}</p>
-          <p className="mt-1 font-latin text-xs tracking-wider text-muted">
-            {site.nameEn}
-          </p>
+          <div className="flex items-center gap-3">
+            <Image
+              src="/brand/logo-192.png"
+              alt={ui.logoAlt}
+              width={36}
+              height={36}
+              className="rounded-full ring-1 ring-white/10"
+            />
+            <div>
+              <p className="font-bold">{site.nameZh}</p>
+              <p className="mt-1 font-latin text-xs tracking-wider text-muted">
+                {site.nameEn}
+              </p>
+            </div>
+          </div>
           <p className="mt-4 text-sm leading-relaxed text-muted">
             {site.address}
           </p>
         </div>
-        <nav aria-label="頁尾導覽">
-          <p className="mb-3 text-xs tracking-[0.2em] text-accent">連結</p>
+        <nav aria-label={ui.navLabel}>
+          <p className="mb-3 text-xs tracking-[0.2em] text-accent">
+            {ui.linksTitle}
+          </p>
           <ul className="space-y-2">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
-                  href={item.href}
+                  href={localePath(locale, item.href)}
                   className="text-sm text-muted transition-colors hover:text-body"
                 >
                   {item.label}
@@ -36,7 +61,9 @@ export default function Footer() {
           </ul>
         </nav>
         <div>
-          <p className="mb-3 text-xs tracking-[0.2em] text-accent">聯絡</p>
+          <p className="mb-3 text-xs tracking-[0.2em] text-accent">
+            {ui.contactTitle}
+          </p>
           <a
             href={site.phoneHref}
             className="block font-latin text-sm text-muted transition-colors hover:text-body"
@@ -51,8 +78,14 @@ export default function Footer() {
           </a>
         </div>
       </div>
-      <div className="border-t border-line/60 py-5 text-center text-xs text-muted/60">
-        © {new Date().getFullYear()} {site.nameEn}
+      <div className="flex flex-col items-center justify-center gap-1 border-t border-line/60 py-5 text-center sm:flex-row sm:gap-5">
+        <p className="text-xs text-muted/60">
+          {fmt(ui.copyright, {
+            year: new Date().getFullYear(),
+            company: site.nameEn,
+          })}
+        </p>
+        <p className="text-xs text-muted">{ui.credit}</p>
       </div>
     </footer>
   );

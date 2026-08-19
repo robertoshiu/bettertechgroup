@@ -45,3 +45,4 @@ next-env.d.ts
 
 # Lighthouse 驗收報告
 /lh-*.json
+.gstack/
