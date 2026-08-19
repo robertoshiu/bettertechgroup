@@ -3,6 +3,7 @@ import Image from "next/image";
 import { equipmentSegments } from "@/content/equipment";
 import SectionHeader from "@/components/layout/SectionHeader";
 import EquipmentCard from "@/components/ui/EquipmentCard";
+import HeroVideo from "@/components/ui/HeroVideo";
 import ProcessFlowNav from "@/components/sections/equipment/ProcessFlowNav";
 import { FadeUp } from "@/lib/motion";
 
@@ -26,6 +27,7 @@ export default function EquipmentPage() {
             sizes="100vw"
             className="object-cover"
           />
+          <HeroVideo src="/media/v-eq-01.mp4" poster="/media/m-eq-00.webp" />
           <div className="absolute inset-0 bg-ink/80" />
           <div className="bg-grid absolute inset-0" aria-hidden />
         </div>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { FadeUp } from "@/lib/motion";
+import HeroVideo from "@/components/ui/HeroVideo";
 
 /** §7.1 Hero：抽象神經網路 × 晶圓意象（M-AI-01），pt 補償 fixed navbar 72px */
 export default function AiHero() {
@@ -12,6 +13,11 @@ export default function AiHero() {
         priority
         sizes="100vw"
         className="object-cover opacity-40"
+      />
+      <HeroVideo
+        src="/media/v-ai-01.mp4"
+        poster="/media/m-ai-01.webp"
+        className="opacity-40"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/60 to-ink" />
       <div className="absolute inset-0 bg-grid" aria-hidden="true" />

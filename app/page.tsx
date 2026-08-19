@@ -7,6 +7,7 @@ import SectionHeader from "@/components/layout/SectionHeader";
 import Button from "@/components/ui/Button";
 import StatBlock from "@/components/ui/StatBlock";
 import EquipmentCard from "@/components/ui/EquipmentCard";
+import HeroVideo from "@/components/ui/HeroVideo";
 import { FadeUp } from "@/lib/motion";
 import Marquee from "@/components/sections/home/Marquee";
 
@@ -29,6 +30,7 @@ function Hero() {
         sizes="100vw"
         className="object-cover object-right"
       />
+      <HeroVideo src="/media/v-home-01.mp4" poster="/media/m-home-01.webp" />
       <div className="absolute inset-0 bg-grid" aria-hidden />
       <div
         className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/25"
