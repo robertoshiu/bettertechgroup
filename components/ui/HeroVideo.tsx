@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-// basePath 與 next.config.ts 同步；<video> 的 src/poster 不會自動加 basePath，需手動前綴
-const BASE = "/bettertechgroup";
+import { BASE_PATH as BASE } from "@/lib/base-path";
+// <video> 的 src/poster 不會自動加 basePath，需手動前綴（與 next.config / image loader 同源）
 
 interface HeroVideoProps {
   /** 影片路徑（相對 public/），如 /media/v-home-01.mp4 */

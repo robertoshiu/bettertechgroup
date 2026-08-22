@@ -1,6 +1,6 @@
 import type { ImageLoader } from "next/image";
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+import { BASE_PATH as BASE } from "./base-path";
 
 const imageLoader: ImageLoader = ({ src }) => {
   if (src.startsWith("http")) return src;
