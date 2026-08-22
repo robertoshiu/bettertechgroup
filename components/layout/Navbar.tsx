@@ -136,7 +136,7 @@ export default function Navbar({
                   {item.label}
                 </Link>
                 <div className="invisible absolute left-1/2 top-full w-64 -translate-x-1/2 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                  <ul className="rounded-xl border border-line bg-surface p-2 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
+                  <ul className="glass-float rounded-xl p-2">
                     {segments.map((seg) => {
                       const segHref = `/equipment/${seg.slug}`;
                       const segActive =

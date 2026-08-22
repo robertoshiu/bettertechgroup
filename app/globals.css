@@ -97,3 +97,45 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 毛玻璃材質：卡片 / 表格 / 表單容器共用（DESIGN_SPEC 的 surface 半透明化） */
+.glass {
+  background-color: color-mix(in srgb, var(--color-surface) 55%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+/* 浮層用（下拉選單）：透明度再高一點，並加深陰影與底層對比 */
+.glass-float {
+  background-color: color-mix(in srgb, var(--color-surface) 40%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* 表格列：半透明斑馬紋，讓毛玻璃容器透出背景 */
+.glass-row-a {
+  background-color: rgba(255, 255, 255, 0.035);
+}
+.glass-row-b {
+  background-color: rgba(255, 255, 255, 0.012);
+}
+
+/* 頁尾：比 ink 再深一階 + 極淡的 accent 光暈，與頁中區隔但不突兀 */
+.footer-bg {
+  background-color: #070a11;
+  background-image:
+    radial-gradient(
+      60% 80% at 50% 0%,
+      rgba(56, 189, 248, 0.07),
+      transparent 70%
+    ),
+    linear-gradient(rgba(255, 255, 255, 0.015), transparent 40%);
+}

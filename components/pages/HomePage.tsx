@@ -183,7 +183,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
               <FadeUp key={s.title}>
                 <Link
                   href={localePath(locale, "/services")}
-                  className="group block h-full rounded-xl border border-line bg-surface p-6 transition-colors hover:border-accent/50 focus-visible:border-accent/50"
+                  className="group block h-full rounded-xl glass p-6 transition-colors hover:border-accent/50 focus-visible:border-accent/50"
                 >
                   <svg
                     viewBox="0 0 24 24"

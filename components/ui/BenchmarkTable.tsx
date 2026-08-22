@@ -46,13 +46,13 @@ export default function BenchmarkTable({
           onChange={(e) => setQuery(e.target.value)}
           placeholder={ui.searchPlaceholder}
           aria-label={ui.searchAriaLabel}
-          className="w-64 rounded-lg border border-line bg-surface px-4 py-2 text-sm placeholder:text-muted/60 focus:border-accent focus:outline-none"
+          className="w-64 rounded-lg glass px-4 py-2 text-sm placeholder:text-muted/60 focus:border-accent focus:outline-none"
         />
         <select
           value={domain}
           onChange={(e) => setDomain(e.target.value)}
           aria-label={ui.domainAriaLabel}
-          className="rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:border-accent focus:outline-none"
+          className="rounded-lg glass px-3 py-2 text-sm focus:border-accent focus:outline-none"
         >
           {domains.map((d) => (
             <option key={d}>{d}</option>
@@ -69,10 +69,10 @@ export default function BenchmarkTable({
         </span>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-line">
+      <div className="glass overflow-x-auto rounded-xl">
         <table className="w-full min-w-[900px] text-sm">
           <caption className="sr-only">{ui.caption}</caption>
-          <thead className="sticky top-0 bg-surface">
+          <thead className="sticky top-0 bg-ink/80 backdrop-blur-md">
             <tr className="text-left text-xs tracking-wider text-muted">
               <th scope="col" className="px-4 py-3">{ui.headerDomain}</th>
               <th scope="col" className="px-4 py-3">{ui.headerModel}</th>
@@ -86,7 +86,7 @@ export default function BenchmarkTable({
             {filtered.map((r, i) => (
               <tr
                 key={`${r.model}-${i}`}
-                className={i % 2 === 0 ? "bg-surface" : "bg-[#0d1320]"}
+                className={i % 2 === 0 ? "glass-row-a" : "glass-row-b"}
               >
                 <td className="px-4 py-3 text-accent">{r.domain}</td>
                 <td className="px-4 py-3 font-medium">

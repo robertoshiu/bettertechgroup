@@ -15,7 +15,7 @@ export default function CoreArchitectures({ locale }: { locale: Locale }) {
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {ui.architectureItems.map((item) => (
           <FadeUp key={item.title}>
-            <article className="group h-full overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-accent/50">
+            <article className="group h-full overflow-hidden rounded-xl glass transition-colors hover:border-accent/50">
               <div className="relative h-40 overflow-hidden">
                 <Image
                   src={item.image}

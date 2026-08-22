@@ -14,7 +14,7 @@ export default function ProcessSteps({ locale }: { locale: Locale }) {
       <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {ui.processSteps.map((step, i) => (
           <li key={step.no} className="relative">
-            <FadeUp className="h-full rounded-xl border border-line bg-surface p-6">
+            <FadeUp className="h-full rounded-xl glass p-6">
               <span className="font-latin text-2xl font-bold text-accent">
                 {step.no}
               </span>

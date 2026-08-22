@@ -31,7 +31,7 @@ export default function ContactPage({ locale }: { locale: Locale }) {
       <section className="mx-auto max-w-[1200px] px-6 py-24 md:py-32">
         <div className="grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
           <FadeUp>
-            <div className="rounded-xl border border-line bg-surface p-8 md:p-10">
+            <div className="rounded-xl glass p-8 md:p-10">
               <p className="font-latin text-xs uppercase tracking-[0.2em] text-accent">
                 {t.infoEyebrow}
               </p>

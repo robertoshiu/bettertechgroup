@@ -53,7 +53,7 @@ export default function ContactForm({
   return (
     <form
       onSubmit={onSubmit}
-      className="rounded-xl border border-line bg-surface p-8 md:p-10"
+      className="rounded-xl glass p-8 md:p-10"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>

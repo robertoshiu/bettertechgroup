@@ -15,7 +15,7 @@ export default function Footer({
   ui: FooterUi;
 }) {
   return (
-    <footer className="border-t border-line">
+    <footer className="footer-bg border-t border-line">
       {/* 頂部虹彩細線 */}
       <div
         className="h-px w-full"
