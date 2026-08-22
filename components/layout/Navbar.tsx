@@ -146,7 +146,7 @@ export default function Navbar({
                           <Link
                             href={localePath(locale, segHref)}
                             aria-current={segActive ? "page" : undefined}
-                            className={`flex items-baseline gap-2 rounded-lg px-3 py-2 text-sm hover:bg-line/50 hover:text-body ${
+                            className={`flex items-baseline gap-2 rounded-lg px-3 py-2 text-sm hover:bg-white/10 hover:text-body ${
                               segActive ? "text-body" : "text-muted"
                             }`}
                           >

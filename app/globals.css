@@ -47,7 +47,6 @@ html {
 }
 
 body {
-  background: var(--color-ink);
   color: var(--color-body);
 }
 
@@ -98,34 +97,90 @@ body {
   }
 }
 
-/* 毛玻璃材質：卡片 / 表格 / 表單容器共用（DESIGN_SPEC 的 surface 半透明化） */
-.glass {
-  background-color: color-mix(in srgb, var(--color-surface) 55%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 8px 32px rgba(0, 0, 0, 0.25);
+/* ---------- 毛玻璃系統（iOS / HarmonyOS 風格） ----------
+   原理：玻璃後面必須有可被模糊的內容。全站在 body 底下鋪一層固定的
+   「環境光 + 細網格」，卡片以 backdrop-filter 將其糊開，並以比底色亮一階的
+   乳白色調 + 飽和度提升 + 邊緣高光呈現材質感，而非單純降低不透明度。 */
+html {
+  background: var(--color-ink);
+}
+body {
+  position: relative;
+  background: transparent;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(40% 35% at 15% 10%, rgba(56, 189, 248, 0.16), transparent 70%),
+    radial-gradient(35% 40% at 85% 25%, rgba(139, 92, 246, 0.14), transparent 70%),
+    radial-gradient(45% 35% at 50% 90%, rgba(16, 185, 129, 0.1), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    40px 40px,
+    40px 40px;
 }
 
-/* 浮層用（下拉選單）：透明度再高一點，並加深陰影與底層對比 */
+.glass,
 .glass-float {
-  background-color: color-mix(in srgb, var(--color-surface) 40%, transparent);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  backdrop-filter: blur(22px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.08);
+  backdrop-filter: blur(28px) saturate(180%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  /* 乳白色調（比底色亮）+ 左上高光，疊在半透明 surface 上 */
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.04) 35%,
+      rgba(255, 255, 255, 0.02) 100%
+    ),
+    color-mix(in srgb, var(--color-surface) 62%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 12px 40px rgba(0, 0, 0, 0.5);
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* 浮層（下拉選單）：模糊更強、材質更亮，確保浮在內容上仍清晰 */
+.glass-float {
+  -webkit-backdrop-filter: blur(40px) saturate(200%) brightness(1.12);
+  backdrop-filter: blur(40px) saturate(200%) brightness(1.12);
+  border-color: rgba(255, 255, 255, 0.18);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.05) 40%,
+      rgba(255, 255, 255, 0.03) 100%
+    ),
+    color-mix(in srgb, var(--color-surface) 72%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* 無 backdrop-filter 支援時退回實色，確保可讀性 */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass,
+  .glass-float {
+    background: var(--color-surface);
+  }
 }
 
 /* 表格列：半透明斑馬紋，讓毛玻璃容器透出背景 */
 .glass-row-a {
-  background-color: rgba(255, 255, 255, 0.035);
+  background-color: rgba(255, 255, 255, 0.045);
 }
 .glass-row-b {
-  background-color: rgba(255, 255, 255, 0.012);
+  background-color: rgba(255, 255, 255, 0.015);
 }
 
 /* 頁尾：比 ink 再深一階 + 極淡的 accent 光暈，與頁中區隔但不突兀 */

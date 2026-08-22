@@ -128,7 +128,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* ── 4.4 AI × 設備亮點區 ──────────────────────────────── */}
-      <section className="border-y border-line bg-surface py-24 md:py-32">
+      <section className="border-y border-line bg-surface/50 py-24 md:py-32">
         <div
           className={`grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16 ${container}`}
         >
