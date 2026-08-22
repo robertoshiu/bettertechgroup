@@ -16,9 +16,9 @@ export default function EquipmentCard({
   return (
     <Link
       href={localePath(locale, `/equipment/${seg.slug}`)}
-      className="group relative overflow-hidden rounded-xl glass transition-transform hover:-translate-y-1 focus-visible:-translate-y-1"
+      className="group relative overflow-hidden rounded-xl glass glass-quiet transition-transform hover:-translate-y-1 focus-visible:-translate-y-1"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-ink">
+      <div className="glass-figure aspect-[4/3]">
         <Image
           src={seg.image}
           alt={fmt(ui.segmentImageAlt, {
