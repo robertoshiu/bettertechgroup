@@ -88,6 +88,10 @@ body {
   html {
     scroll-behavior: auto;
   }
+  .glass::before,
+  .glass-float::before {
+    animation: none;
+  }
   *,
   *::before,
   *::after {
@@ -165,6 +169,75 @@ body::before {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.25),
     0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- 虹彩外框：一道細光沿毛玻璃邊緣環繞 ----------
+   以 ::before 畫出 1px 環（mask 挖空內部），背景為 conic-gradient；
+   旋轉角度以 @property 註冊後可直接動畫，只重繪 1px 環、開銷極低。
+   底層另有一圈低亮度的靜態虹彩，確保任何時刻外框都是彩色的。 */
+@property --ring-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.glass::before,
+.glass-float::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1px;
+  background:
+    conic-gradient(
+      from var(--ring-angle),
+      transparent 0deg,
+      #f59e0b 40deg,
+      #ef4444 60deg,
+      #8b5cf6 80deg,
+      #3b82f6 100deg,
+      #10b981 120deg,
+      transparent 150deg,
+      transparent 360deg
+    ),
+    conic-gradient(
+      from 0deg,
+      rgba(245, 158, 11, 0.35),
+      rgba(239, 68, 68, 0.35),
+      rgba(139, 92, 246, 0.35),
+      rgba(59, 130, 246, 0.35),
+      rgba(16, 185, 129, 0.35),
+      rgba(245, 158, 11, 0.35)
+    );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: ring-spin 7s linear infinite;
+}
+
+.glass-float::before {
+  animation-duration: 4s;
+}
+
+@keyframes ring-spin {
+  to {
+    --ring-angle: 360deg;
+  }
+}
+
+/* 不支援 @property 的瀏覽器：靜態虹彩環 */
+@supports not (background: paint(x)) {
+  .glass::before,
+  .glass-float::before {
+    animation: none;
+  }
 }
 
 /* 無 backdrop-filter 支援時退回實色，確保可讀性 */
