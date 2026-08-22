@@ -21,7 +21,7 @@ export default function SegmentPrevNext({
     >
       <Link
         href={localePath(locale, `/equipment/${prev.slug}`)}
-        className="group rounded-xl border border-line bg-surface p-6 transition-colors hover:border-accent"
+        className="group rounded-xl glass p-6 transition-colors hover:border-accent"
       >
         <p className="font-latin text-xs uppercase tracking-[0.2em] text-muted">
           {ui.prev}
@@ -35,7 +35,7 @@ export default function SegmentPrevNext({
       </Link>
       <Link
         href={localePath(locale, `/equipment/${next.slug}`)}
-        className="group rounded-xl border border-line bg-surface p-6 text-right transition-colors hover:border-accent"
+        className="group rounded-xl glass p-6 text-right transition-colors hover:border-accent"
       >
         <p className="font-latin text-xs uppercase tracking-[0.2em] text-muted">
           {ui.next}

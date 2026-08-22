@@ -46,8 +46,8 @@ export default function ArVrPage({ locale }: { locale: Locale }) {
           <div className="grid gap-6 md:grid-cols-2">
             {t.apps.map((app) => (
               <FadeUp key={app.title}>
-                <article className="group h-full overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-accent/50">
-                  <div className="relative aspect-[4/3] overflow-hidden">
+                <article className="group h-full overflow-hidden rounded-xl glass glass-quiet transition-colors">
+                  <div className="glass-figure aspect-[4/3]">
                     <Image
                       src={app.image}
                       alt={app.alt}

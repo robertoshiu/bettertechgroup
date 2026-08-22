@@ -36,8 +36,20 @@ export default function Navbar({
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [eqOpen, setEqOpen] = useState(false);
+  const eqTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const { path } = splitLocale(usePathname());
+
+  /** 下拉開關：滑出後延遲 120ms 關閉，避免游標跨越間隙時閃爍 */
+  const showEq = () => {
+    if (eqTimer.current) clearTimeout(eqTimer.current);
+    setEqOpen(true);
+  };
+  const hideEq = () => {
+    if (eqTimer.current) clearTimeout(eqTimer.current);
+    eqTimer.current = setTimeout(() => setEqOpen(false), 120);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -123,7 +135,18 @@ export default function Navbar({
         >
           {nav.filter((item) => item.href !== "/contact").map((item) =>
             item.href === "/equipment" ? (
-              <div key={item.href} className="group relative">
+              <div
+                key={item.href}
+                className="relative"
+                onMouseEnter={showEq}
+                onMouseLeave={hideEq}
+                onFocus={showEq}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                    hideEq();
+                  }
+                }}
+              >
                 <Link
                   href={localePath(locale, item.href)}
                   aria-current={
@@ -135,8 +158,9 @@ export default function Navbar({
                 >
                   {item.label}
                 </Link>
-                <div className="invisible absolute left-1/2 top-full w-64 -translate-x-1/2 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                  <ul className="rounded-xl border border-line bg-surface p-2 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
+                {eqOpen && (
+                <div className="absolute left-1/2 top-full w-64 -translate-x-1/2 pt-2">
+                  <ul className="glass-float glass-menu rounded-xl p-2">
                     {segments.map((seg) => {
                       const segHref = `/equipment/${seg.slug}`;
                       const segActive =
@@ -146,7 +170,8 @@ export default function Navbar({
                           <Link
                             href={localePath(locale, segHref)}
                             aria-current={segActive ? "page" : undefined}
-                            className={`flex items-baseline gap-2 rounded-lg px-3 py-2 text-sm hover:bg-line/50 hover:text-body ${
+                            onClick={() => setEqOpen(false)}
+                            className={`flex items-baseline gap-2 rounded-lg px-3 py-2 text-sm hover:bg-white/10 hover:text-body ${
                               segActive ? "text-body" : "text-muted"
                             }`}
                           >
@@ -161,6 +186,7 @@ export default function Navbar({
                     })}
                   </ul>
                 </div>
+                )}
               </div>
             ) : (
               <Link

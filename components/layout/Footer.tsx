@@ -15,7 +15,7 @@ export default function Footer({
   ui: FooterUi;
 }) {
   return (
-    <footer className="border-t border-line">
+    <footer className="footer-bg border-t border-line">
       {/* 頂部虹彩細線 */}
       <div
         className="h-px w-full"
@@ -88,18 +88,24 @@ export default function Footer({
         <p className="flex items-center gap-2 text-xs text-muted">
           {ui.credit}
           <a
-            href="http://xyl.pages.dev"
+            href="https://shinylogic.pages.dev/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex transition-opacity hover:opacity-80"
+            className="glass relative inline-flex rounded-lg p-1 transition-opacity hover:opacity-90"
             aria-label={ui.creditName}
           >
+            {/* 白底 logo 以毛玻璃相框收邊，並壓低亮度與飽和度融入深色頁尾 */}
             <Image
               src="/brand/xyl-logo.png"
               alt={ui.creditName}
               width={371}
               height={288}
-              className="h-24 w-auto rounded-md ring-1 ring-white/10"
+              className="h-16 w-auto rounded-md opacity-85 brightness-[0.88] contrast-[1.05] saturate-[1.1]"
+            />
+            {/* 內側暈影：讓白底邊緣柔和地沉入背景 */}
+            <span
+              className="pointer-events-none absolute inset-1 rounded-md shadow-[inset_0_0_28px_rgba(7,10,17,0.55)]"
+              aria-hidden
             />
           </a>
         </p>

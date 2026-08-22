@@ -47,7 +47,6 @@ html {
 }
 
 body {
-  background: var(--color-ink);
   color: var(--color-body);
 }
 
@@ -89,6 +88,20 @@ body {
   html {
     scroll-behavior: auto;
   }
+  .glass::before,
+  .glass-float::before {
+    animation: none;
+    background: conic-gradient(
+      from 0deg,
+      #f59e0b,
+      #ef4444,
+      #8b5cf6,
+      #3b82f6,
+      #10b981,
+      #f59e0b
+    );
+    opacity: 0.55;
+  }
   *,
   *::before,
   *::after {
@@ -96,4 +109,205 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---------- 毛玻璃系統（iOS / HarmonyOS 風格） ----------
+   原理：玻璃後面必須有可被模糊的內容。全站在 body 底下鋪一層固定的
+   「環境光 + 細網格」，卡片以 backdrop-filter 將其糊開，並以比底色亮一階的
+   乳白色調 + 飽和度提升 + 邊緣高光呈現材質感，而非單純降低不透明度。 */
+html {
+  background: var(--color-ink);
+}
+body {
+  position: relative;
+  background: transparent;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(40% 35% at 15% 10%, rgba(56, 189, 248, 0.16), transparent 70%),
+    radial-gradient(35% 40% at 85% 25%, rgba(139, 92, 246, 0.14), transparent 70%),
+    radial-gradient(45% 35% at 50% 90%, rgba(16, 185, 129, 0.1), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    40px 40px,
+    40px 40px;
+}
+
+.glass,
+.glass-float {
+  position: relative;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.08);
+  backdrop-filter: blur(28px) saturate(180%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  /* 乳白色調（比底色亮）+ 左上高光，疊在半透明 surface 上 */
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.04) 35%,
+      rgba(255, 255, 255, 0.02) 100%
+    ),
+    color-mix(in srgb, var(--color-surface) 62%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* 浮層（下拉選單）：模糊更強、材質更亮，確保浮在內容上仍清晰 */
+.glass-float {
+  -webkit-backdrop-filter: blur(40px) saturate(200%) brightness(1.12);
+  backdrop-filter: blur(40px) saturate(200%) brightness(1.12);
+  border-color: rgba(255, 255, 255, 0.18);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.05) 40%,
+      rgba(255, 255, 255, 0.03) 100%
+    ),
+    color-mix(in srgb, var(--color-surface) 72%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- 虹彩外框：一道細光沿毛玻璃邊緣環繞 ----------
+   以 ::before 畫出 1px 環（mask 挖空內部），背景為 conic-gradient；
+   旋轉角度以 @property 註冊後可直接動畫，只重繪 1px 環、開銷極低。
+   底層另有一圈低亮度的靜態虹彩，確保任何時刻外框都是彩色的。 */
+@property --ring-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.glass::before,
+.glass-float::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1px;
+  /* 上層：一道高亮光束；下層：整圈流動的虹彩。兩者同步旋轉，顏色會沿外框移動 */
+  background:
+    conic-gradient(
+      from var(--ring-angle),
+      rgba(255, 255, 255, 0) 0deg,
+      rgba(255, 255, 255, 0.9) 18deg,
+      rgba(255, 255, 255, 0) 40deg,
+      rgba(255, 255, 255, 0) 360deg
+    ),
+    conic-gradient(
+      from var(--ring-angle),
+      #f59e0b,
+      #ef4444,
+      #8b5cf6,
+      #3b82f6,
+      #10b981,
+      #f59e0b
+    );
+  opacity: 0.7;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: ring-spin 3s linear infinite;
+}
+
+.glass-float::before {
+  animation-duration: 2s;
+  opacity: 0.85;
+}
+
+@keyframes ring-spin {
+  to {
+    --ring-angle: 360deg;
+  }
+}
+
+/* 圖片卡：環較安靜（無白色光束、亮度壓低），避免與圖片邊緣競爭 */
+.glass-quiet::before {
+  background: conic-gradient(
+    from var(--ring-angle),
+    #f59e0b,
+    #ef4444,
+    #8b5cf6,
+    #3b82f6,
+    #10b981,
+    #f59e0b
+  );
+  opacity: 0.4;
+  animation-duration: 6s;
+}
+
+/* 裝裱式圖片：內縮留一圈玻璃襯邊，圖片本身以灰色細線收邊 */
+.glass-figure {
+  position: relative;
+  margin: 6px 6px 0;
+  overflow: hidden;
+  border-radius: calc(var(--radius-xl) - 6px);
+  border: 1px solid var(--color-line);
+  background: var(--color-ink);
+}
+
+/* 下拉選單的項目分隔線：置中 76% 的虹彩細線 */
+.glass-menu > li + li {
+  position: relative;
+  margin-top: 6px;
+  padding-top: 6px;
+}
+.glass-menu > li + li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+  background: var(--wafer-gradient);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* 無 backdrop-filter 支援時退回實色，確保可讀性 */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass,
+  .glass-float {
+    background: var(--color-surface);
+  }
+}
+
+/* 表格列：半透明斑馬紋，讓毛玻璃容器透出背景 */
+.glass-row-a {
+  background-color: rgba(255, 255, 255, 0.045);
+}
+.glass-row-b {
+  background-color: rgba(255, 255, 255, 0.015);
+}
+
+/* 頁尾：比 ink 再深一階 + 極淡的 accent 光暈，與頁中區隔但不突兀 */
+.footer-bg {
+  background-color: #070a11;
+  background-image:
+    radial-gradient(
+      60% 80% at 50% 0%,
+      rgba(56, 189, 248, 0.07),
+      transparent 70%
+    ),
+    linear-gradient(rgba(255, 255, 255, 0.015), transparent 40%);
 }

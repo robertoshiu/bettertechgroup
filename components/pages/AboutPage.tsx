@@ -110,7 +110,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
           </FadeUp>
           <div className="grid items-stretch gap-10 md:grid-cols-2 md:gap-16">
             <FadeUp className="flex">
-              <div className="flex flex-1 flex-col justify-center rounded-xl border border-line bg-surface p-8 md:p-10">
+              <div className="flex flex-1 flex-col justify-center rounded-xl glass p-8 md:p-10">
                 <p className="font-latin text-xs uppercase tracking-[0.2em] text-accent">
                   {t.locationCard.eyebrow}
                 </p>

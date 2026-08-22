@@ -23,7 +23,7 @@ export default function ProcessFlowNav({
           <li key={seg.slug} className="relative">
             <Link
               href={localePath(locale, `/equipment/${seg.slug}`)}
-              className="group flex h-full flex-col items-center gap-2 rounded-xl border border-line bg-surface px-2 py-4 text-center transition-colors hover:border-accent"
+              className="group flex h-full flex-col items-center gap-2 rounded-xl glass px-2 py-4 text-center transition-colors hover:border-accent"
             >
               <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line font-latin text-sm text-accent transition-colors group-hover:border-accent">
                 {seg.no}

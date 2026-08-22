@@ -128,7 +128,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* ── 4.4 AI × 設備亮點區 ──────────────────────────────── */}
-      <section className="border-y border-line bg-surface py-24 md:py-32">
+      <section className="border-y border-line bg-surface/50 py-24 md:py-32">
         <div
           className={`grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16 ${container}`}
         >
@@ -183,7 +183,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
               <FadeUp key={s.title}>
                 <Link
                   href={localePath(locale, "/services")}
-                  className="group block h-full rounded-xl border border-line bg-surface p-6 transition-colors hover:border-accent/50 focus-visible:border-accent/50"
+                  className="group block h-full rounded-xl glass p-6 transition-colors hover:border-accent/50 focus-visible:border-accent/50"
                 >
                   <svg
                     viewBox="0 0 24 24"

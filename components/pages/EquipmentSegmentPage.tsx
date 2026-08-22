@@ -94,7 +94,7 @@ export default function EquipmentSegmentPage({
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {seg.brands.map((brand) => (
               <FadeUp key={brand.name}>
-                <div className="h-full rounded-xl border border-line bg-surface p-6">
+                <div className="h-full rounded-xl glass p-6">
                   <h3 className="font-latin text-lg font-bold tracking-wide">
                     {brand.name}
                   </h3>
@@ -126,7 +126,7 @@ export default function EquipmentSegmentPage({
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {seg.ai.map((a) => (
               <FadeUp key={a.model}>
-                <div className="h-full rounded-xl border border-line bg-surface p-6">
+                <div className="h-full rounded-xl glass p-6">
                   <h3 className="font-latin text-lg font-bold">{a.model}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
                     {a.detail}
@@ -149,7 +149,7 @@ export default function EquipmentSegmentPage({
             <ol className="flex flex-col gap-4 sm:flex-row sm:items-stretch sm:gap-0">
               {t.serviceFlowSteps.map((step, i) => (
                 <li key={step} className="flex flex-1 items-center">
-                  <div className="flex flex-1 items-center gap-4 rounded-xl border border-line bg-surface px-5 py-4">
+                  <div className="flex flex-1 items-center gap-4 rounded-xl glass px-5 py-4">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line font-latin text-sm text-accent">
                       {i + 1}
                     </span>

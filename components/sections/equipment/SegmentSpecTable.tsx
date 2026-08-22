@@ -18,13 +18,13 @@ export default function SegmentSpecTable({
   const { node, spec } = ui.rows[seg.slug];
   return (
     <figure>
-      <div className="overflow-x-auto rounded-xl border border-line">
+      <div className="glass overflow-x-auto rounded-xl">
         <table className="w-full min-w-[560px] text-left text-sm">
           <caption className="sr-only">
             {fmt(ui.caption, { nameZh: seg.nameZh })}
           </caption>
           <thead>
-            <tr className="border-b border-line bg-ink font-latin text-xs uppercase tracking-wider text-muted">
+            <tr className="border-b border-white/10 bg-white/[0.05] font-latin text-xs uppercase tracking-wider text-muted">
               <th scope="col" className="px-6 py-4 font-medium">
                 {ui.headerModel}
               </th>
@@ -40,7 +40,7 @@ export default function SegmentSpecTable({
             {seg.brands.map((brand, i) => (
               <tr
                 key={brand.name}
-                className={i % 2 === 0 ? "bg-surface" : "bg-[#0D1320]"}
+                className={i % 2 === 0 ? "glass-row-a" : "glass-row-b"}
               >
                 <td className="px-6 py-4">
                   <span className="font-latin font-medium text-accent">
