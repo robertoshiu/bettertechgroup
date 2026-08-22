@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 // GitHub Pages（專案頁面 https://robertoshiu.github.io/bettertechgroup/）靜態部署設定
 const nextConfig: NextConfig = {
   output: "export",
+  // 關閉開發模式左下角的 Next.js 指示器按鈕
+  devIndicators: false,
   basePath: "/bettertechgroup",
   trailingSlash: true,
   images: {

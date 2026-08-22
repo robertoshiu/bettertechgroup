@@ -160,7 +160,7 @@ export default function Navbar({
                 </Link>
                 {eqOpen && (
                 <div className="absolute left-1/2 top-full w-64 -translate-x-1/2 pt-2">
-                  <ul className="glass-float rounded-xl p-2">
+                  <ul className="glass-float glass-menu rounded-xl p-2">
                     {segments.map((seg) => {
                       const segHref = `/equipment/${seg.slug}`;
                       const segActive =
