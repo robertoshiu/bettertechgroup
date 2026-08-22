@@ -88,7 +88,7 @@ export default function Footer({
         <p className="flex items-center gap-2 text-xs text-muted">
           {ui.credit}
           <a
-            href="http://xyl.pages.dev"
+            href="https://shinylogic.pages.dev/"
             target="_blank"
             rel="noopener noreferrer"
             className="glass relative inline-flex rounded-lg p-1 transition-opacity hover:opacity-90"
