@@ -96,7 +96,7 @@
 
 ### 2.5 元件庫（全域）
 
-1. **Navbar**：固定頂部，毛玻璃（`backdrop-filter: blur(12px)` + `rgba(10,14,23,0.7)`）。左 Logo（晶圓圓標 40px）+「倍特爾科技集團 BETTER」，右導覽 + 「聯絡我們」CTA。滾動後高度由 72px 縮至 56px。
+1. **Navbar**：固定頂部，毛玻璃（`backdrop-filter: blur(12px)` + `rgba(10,14,23,0.7)`）。左 Logo（去背字標 80px）+「倍特爾科技集團 BETTER」，右導覽 + 「聯絡我們」CTA。滾動後高度由 96px 縮至 64px（Logo 同步縮至 48px）。
 2. **Footer**：三欄——公司資訊（中英名、香港地址）、快速連結、聯絡（手機 / Email，不顯示聯絡人姓名）。底部細虹彩漸層線（1px）。
 3. **Section Header**：左對齊「英文小標（CAPS, Accent Blue, letter-spacing 0.2em）+ 中文 H2 + 一行說明」。
 4. **Equipment Card**：品牌 logo 區（灰階、hover 彩色）、製程段名稱、代理品牌、AI 標籤 chip、「查看詳情 →」。

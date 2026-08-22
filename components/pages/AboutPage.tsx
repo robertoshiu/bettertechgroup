@@ -10,8 +10,8 @@ export default function AboutPage({ locale }: { locale: Locale }) {
 
   return (
     <>
-      {/* Hero（pt 補償 fixed navbar 72px） */}
-      <section className="relative flex min-h-[70vh] items-end overflow-hidden pt-[72px]">
+      {/* Hero（pt 補償 fixed navbar 96px） */}
+      <section className="relative flex min-h-[70vh] items-end overflow-hidden pt-[96px]">
         <Image
           src="/media/m-about-01.webp"
           alt={t.heroImageAlt}

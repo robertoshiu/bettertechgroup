@@ -10,8 +10,8 @@ export default function ServicesPage({ locale }: { locale: Locale }) {
 
   return (
     <>
-      {/* Hero（pt 補償 fixed navbar 72px） */}
-      <section className="bg-grid border-b border-line pt-[72px]">
+      {/* Hero（pt 補償 fixed navbar 96px） */}
+      <section className="bg-grid border-b border-line pt-[96px]">
         <div className="mx-auto max-w-[1200px] px-6 py-20 md:py-28">
           <FadeUp>
             <p className="mb-3 font-latin text-xs font-semibold uppercase tracking-[0.2em] text-accent">

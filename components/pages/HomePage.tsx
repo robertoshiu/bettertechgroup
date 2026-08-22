@@ -42,7 +42,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
   return (
     <>
       {/* ── 4.1 Hero ─────────────────────────────────────────── */}
-      <section className="relative flex min-h-screen flex-col overflow-hidden pt-[72px]">
+      <section className="relative flex min-h-screen flex-col overflow-hidden pt-[96px]">
         {/* 背景：晶圓虹彩光暈（M-HOME-01）+ 細網格 + 左側壓暗漸層 */}
         <Image
           src="/media/m-home-01.webp"

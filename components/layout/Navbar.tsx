@@ -76,7 +76,7 @@ export default function Navbar({
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-ink/70 backdrop-blur-md transition-all ${
-        scrolled ? "h-14" : "h-[72px]"
+        scrolled ? "h-[64px]" : "h-[96px]"
       }`}
     >
       <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between px-6">
@@ -88,10 +88,12 @@ export default function Navbar({
           <Image
             src="/brand/logo-192.png"
             alt={ui.logoAlt}
-            width={40}
-            height={40}
+            width={192}
+            height={192}
             priority
-            className="rounded-lg ring-1 ring-white/10 transition-shadow group-hover:shadow-[0_0_18px_rgba(56,189,248,0.35)]"
+            className={`w-auto transition-all group-hover:drop-shadow-[0_0_12px_rgba(56,189,248,0.45)] ${
+              scrolled ? "h-12" : "h-20"
+            }`}
           />
           <span className="text-sm font-bold leading-none tracking-wide">
             {ui.brandFirst ? (
@@ -199,7 +201,7 @@ export default function Navbar({
       {open && (
         <nav
           id="mobile-menu"
-          className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-line bg-ink/95 px-6 py-4 backdrop-blur-md md:hidden"
+          className="max-h-[calc(100dvh-96px)] overflow-y-auto border-t border-line bg-ink/95 px-6 py-4 backdrop-blur-md md:hidden"
           aria-label={ui.mobileMenuLabel}
         >
           {nav.map((item) => (

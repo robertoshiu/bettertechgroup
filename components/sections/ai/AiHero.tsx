@@ -4,11 +4,11 @@ import type { Locale } from "@/lib/i18n";
 import { FadeUp } from "@/lib/motion";
 import HeroVideo from "@/components/ui/HeroVideo";
 
-/** §7.1 Hero：抽象神經網路 × 晶圓意象（M-AI-01），pt 補償 fixed navbar 72px */
+/** §7.1 Hero：抽象神經網路 × 晶圓意象（M-AI-01），pt 補償 fixed navbar 96px */
 export default function AiHero({ locale }: { locale: Locale }) {
   const ui = getContent(locale).ui.ai;
   return (
-    <section className="relative overflow-hidden pt-[72px]">
+    <section className="relative overflow-hidden pt-[96px]">
       <Image
         src="/media/m-ai-01.webp"
         alt=""

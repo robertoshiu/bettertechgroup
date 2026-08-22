@@ -24,13 +24,13 @@ export default function Footer({
       />
       <div className="mx-auto grid max-w-[1200px] gap-10 px-6 py-14 md:grid-cols-3">
         <div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <Image
-              src="/brand/logo-192.png"
+              src="/brand/logo-512.png"
               alt={ui.logoAlt}
-              width={36}
-              height={36}
-              className="rounded-lg ring-1 ring-white/10"
+              width={512}
+              height={512}
+              className="h-[108px] w-auto"
             />
             <div>
               <p className="font-bold">{site.nameZh}</p>

@@ -43,6 +43,9 @@ next-env.d.ts
 # 字型原始檔（體積大，可由 scripts/subset_fonts.py 註明之來源重新下載）
 /scripts/fonts-src/
 
+# gen_og.py 匯入 gen_icons.py 時產生
+/scripts/__pycache__/
+
 # Lighthouse 驗收報告
 /lh-*.json
 .gstack/

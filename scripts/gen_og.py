@@ -5,8 +5,12 @@
 中文字型取 scripts/fonts-src/ 的完整 Noto Sans TC（子集 woff2 缺字）。
 """
 import os
+import sys
 
 from PIL import Image, ImageDraw, ImageFont
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gen_icons import keyed_logo, resize_rgba, trimmed_square  # noqa: E402
 
 W, H = 1200, 630
 INK = "#0a0e17"  # app/globals.css --color-ink
@@ -31,16 +35,20 @@ for y in range(0, H, 48):
     gd.line([(0, y), (W, y)], fill=GRID)
 canvas = Image.alpha_composite(canvas.convert("RGBA"), grid).convert("RGB")
 
-# 左側 logo：新版 logo.png 為白底方形，貼成白色圓角卡片才不會在深色底上顯得生硬
+# 左側 logo：字標含深藍字，需要淺色底才讀得清楚，故貼在白色圓角卡片上。
+# 取去背後的 logo 再合成到卡片，四角才不會露出原圖的白色方底。
 CARD = 300
 RADIUS = 24
 SS = 4  # 圓角遮罩超取樣，避免鋸齒
-logo = Image.open("logo.png").convert("RGB").resize((CARD, CARD), Image.LANCZOS)
+LOGO_PAD = round(CARD * 0.14)  # 卡片內留白
+card = Image.new("RGB", (CARD, CARD), "#ffffff")
+art = resize_rgba(trimmed_square(keyed_logo("logo.png")), CARD - LOGO_PAD * 2)
+card.paste(art, (LOGO_PAD, LOGO_PAD), art)
 mask = Image.new("L", (CARD * SS, CARD * SS), 0)
 ImageDraw.Draw(mask).rounded_rectangle(
     [(0, 0), (CARD * SS - 1, CARD * SS - 1)], radius=RADIUS * SS, fill=255
 )
-canvas.paste(logo, (96, (H - CARD) // 2), mask.resize((CARD, CARD), Image.LANCZOS))
+canvas.paste(card, (96, (H - CARD) // 2), mask.resize((CARD, CARD), Image.LANCZOS))
 
 # 右側文字：中文品牌名 / 英文全名 / 標語
 draw = ImageDraw.Draw(canvas)

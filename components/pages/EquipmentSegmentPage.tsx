@@ -32,8 +32,8 @@ export default function EquipmentSegmentPage({
 
   return (
     <>
-      {/* Hero：pt 補償 fixed navbar 72px */}
-      <section className="relative overflow-hidden pt-[72px]">
+      {/* Hero：pt 補償 fixed navbar 96px */}
+      <section className="relative overflow-hidden pt-[96px]">
         <div className="absolute inset-0">
           <Image
             src={seg.image}
