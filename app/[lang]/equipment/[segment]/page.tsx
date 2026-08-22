@@ -3,16 +3,11 @@ import { notFound } from "next/navigation";
 import EquipmentSegmentPage from "@/components/pages/EquipmentSegmentPage";
 import { getContent } from "@/content";
 import { equipmentSlugs } from "@/content/types";
-import { localeFromSegment, localeSegment, nonDefaultLocales } from "@/lib/i18n";
+import { localeFromSegment } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export function generateStaticParams() {
-  return nonDefaultLocales.flatMap((locale) =>
-    equipmentSlugs.map((segment) => ({
-      lang: localeSegment[locale],
-      segment,
-    })),
-  );
+  return equipmentSlugs.map((segment) => ({ segment }));
 }
 
 export async function generateMetadata({

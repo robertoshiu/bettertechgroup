@@ -26,8 +26,8 @@ const addressParts = {
 const content: Content = {
   site: {
     ...siteMeta,
-    nameZh: "BETTER Science Technology Group",
-    nameEn: "BETTER SCIENCE TECHNOLOGY GROUP CO., LIMITED",
+    nameZh: "BETTER Science Technology",
+    nameEn: "BETTER SCIENCE TECHNOLOGY CO., LIMITED",
     brand: "BETTER",
     tagline: "Advanced process equipment × AI, one-stop",
     address: `${addressParts.streetAddress}, ${addressParts.addressLocality}, ${addressParts.addressRegion}`,
@@ -41,6 +41,7 @@ const content: Content = {
     { label: "Equipment", href: "/equipment" },
     { label: "AI Manufacturing", href: "/ai" },
     { label: "Services", href: "/services" },
+    { label: "AR/VR", href: "/ar-vr" },
     { label: "Contact", href: "/contact" },
   ],
 
@@ -585,15 +586,15 @@ const content: Content = {
 
   ui: {
     meta: {
-      titleTemplate: "%s | BETTER Science Technology Group",
+      titleTemplate: "%s | BETTER Science Technology",
       titleDefault: "{nameZh} — {tagline}",
       ogTitle: "{nameZh}",
     },
 
     nav: {
-      wordmark: "Science Technology Group",
+      wordmark: "Science Technology",
       brandFirst: true,
-      logoAlt: "BETTER Science Technology Group logo",
+      logoAlt: "BETTER Science Technology logo",
       homeAriaLabel: "Home",
       primaryMenuLabel: "Main menu",
       mobileMenuLabel: "Mobile main menu",
@@ -604,12 +605,13 @@ const content: Content = {
     },
 
     footer: {
-      logoAlt: "BETTER Science Technology Group logo",
+      logoAlt: "BETTER Science Technology logo",
       navLabel: "Footer navigation",
       linksTitle: "Links",
       contactTitle: "Contact",
       copyright: "© {year} {company}",
       credit: "Website design by ",
+      creditName: "顯藝科技",
     },
 
     common: {
@@ -619,7 +621,7 @@ const content: Content = {
     },
 
     home: {
-      heroEyebrow: "BETTER SCIENCE TECHNOLOGY GROUP",
+      heroEyebrow: "BETTER SCIENCE TECHNOLOGY",
       heroTitleBefore: "Advanced process equipment × ",
       heroTitleAccent: "AI",
       heroTitleAfter: ", one-stop",
@@ -697,14 +699,14 @@ const content: Content = {
     about: {
       metaTitle: "About Us",
       metaDescription:
-        "BETTER Science Technology Group connects Japanese advanced semiconductor equipment with Greater China manufacturing from its Hong Kong base in Jordan, Kowloon.",
+        "BETTER Science Technology connects Japanese advanced semiconductor equipment with Greater China manufacturing from its Hong Kong base in Jordan, Kowloon.",
       heroEyebrow: "Company",
       heroTitle:
         "A Hong Kong hub linking Japanese advanced equipment with Greater China manufacturing",
       heroImageAlt: "Semiconductor cleanroom corridor",
       company: { eyebrow: "Who we are", title: "Company Profile" },
       intro1:
-        "{brand} Science Technology Group is based in Jordan, Kowloon, Hong Kong — the natural midpoint between Japan's equipment makers and the manufacturing base of Greater China. We focus on the complete life cycle of advanced semiconductor equipment, from sourcing at the origin to installation and volume production, all handled by one team.",
+        "{brand} Science Technology is based in Jordan, Kowloon, Hong Kong — the natural midpoint between Japan's equipment makers and the manufacturing base of Greater China. We focus on the complete life cycle of advanced semiconductor equipment, from sourcing at the origin to installation and volume production, all handled by one team.",
       intro2:
         "As advanced nodes and AI smart manufacturing reshape the industry, we serve foundry, IDM and OSAT customers along five lines of business:",
       directions: [
@@ -967,8 +969,8 @@ const content: Content = {
           ],
         },
         {
-          image: "/media/m-eq-00.webp",
-          alt: "De-install, rigging and shipping — fab tool bay with overhead transport",
+          image: "/media/m-svc-02.webp",
+          alt: "De-install, rigging and shipping — cleanroom team moving a packaged tool crate",
           steps: [
             "Site survey and de-install planning",
             "Cleanroom-grade de-install and labeling",
@@ -979,8 +981,8 @@ const content: Content = {
           ],
         },
         {
-          image: "/media/m-ai-02.webp",
-          alt: "Advanced process technology transfer — digital twin and process analytics",
+          image: "/media/m-svc-03.webp",
+          alt: "Advanced process technology transfer — engineers reviewing wafer process data",
           steps: [
             "Current-state process audit and gap analysis",
             "Process recipe transfer and localization",
@@ -990,8 +992,8 @@ const content: Content = {
           ],
         },
         {
-          image: "/media/m-about-01.webp",
-          alt: "Talent training — engineers at work in a cleanroom",
+          image: "/media/m-svc-04.webp",
+          alt: "Talent training — hands-on equipment training session",
           steps: [
             "Training needs interview",
             "Curriculum planning and custom materials",
@@ -1003,6 +1005,62 @@ const content: Content = {
       cta: {
         title: "Need a tool evaluation or a rigging quote?",
         desc: "Email or call with your requirements and we will get back to you quickly.",
+      },
+    },
+
+    arvr: {
+      meta: {
+        title: "AR/VR Smart Glasses",
+        description:
+          "BETTER brings AR/VR smart glasses onto the fab floor: remote maintenance assist, immersive cleanroom VR training, AR-guided inspection and SOP, and digital twin overlay.",
+      },
+      hero: {
+        eyebrow: "See it on the line",
+        title: "AR/VR Smart Glasses",
+        desc: "Smart glasses in the daily rhythm of the fab — from remote maintenance assist and immersive cleanroom training to line-side inspection and digital twin overlay. Engineering knowledge reaches every pair of eyes on the floor, the moment it is needed.",
+        heroAlt: "Engineer wearing AR smart glasses at a cleanroom tool",
+      },
+      apps: [
+        {
+          title: "Remote Maintenance Assist",
+          desc: "A live first-person view from the floor lets the OEM engineer annotate on screen and talk the technician through each step, cutting tool downtime and the wait for a specialist to arrive.",
+          image: "/media/m-arvr-02.webp",
+          alt: "Remote maintenance assist — shared first-person view with remote annotation",
+        },
+        {
+          title: "Immersive Cleanroom VR Training",
+          desc: "High-fidelity tool operation and safety scenarios that tie up no production hardware, so new engineers can rehearse as often as they need before they touch a live tool.",
+          image: "/media/m-arvr-03.webp",
+          alt: "Immersive cleanroom VR training — rehearsing tool operation in a virtual fab",
+        },
+        {
+          title: "AR-Guided Inspection & SOP",
+          desc: "Work instructions overlay step by step in the field of view, with inspection points logged automatically and signed off electronically — no missed checks, no paperwork.",
+          image: "/media/m-arvr-04.webp",
+          alt: "AR-guided inspection and SOP — work instructions overlaid in the field of view",
+        },
+        {
+          title: "Digital Twin Overlay",
+          desc: "Live tool parameters and health status sit directly on the physical equipment, so anomaly hotspots are visible at a glance and decisions come faster.",
+          image: "/media/m-arvr-05.webp",
+          alt: "Digital twin overlay — live tool parameters projected onto physical equipment",
+        },
+      ],
+      flow: {
+        eyebrow: "Pilot to fab-wide",
+        title: "Deployment Flow",
+        desc: "Four stages that take smart glasses from a defined use case to fab-wide rollout, until they are simply part of the working day.",
+        steps: [
+          "Requirements audit and use-case definition",
+          "Hardware selection and network assessment",
+          "System integration and content production",
+          "Pilot validation and fab-wide rollout",
+        ],
+      },
+      cta: {
+        title: "Thinking about smart glasses for your fab?",
+        desc: "Describe your floor scenarios and the pain points behind them, and our team will recommend the hardware mix and the rollout pace that fit.",
+        button: "Contact us",
       },
     },
 
@@ -1019,7 +1077,7 @@ const content: Content = {
       labelPhone: "Mobile",
       labelEmail: "Email",
       mapImageAlt:
-        "Abstract map of the Jordan district marking Chi Sau Commercial Building",
+        "Night-time aerial view of the Jordan district in Kowloon, neon-lit tenement blocks with the Victoria Harbour skyline beyond",
       directionsEyebrow: "Location — Jordan, Kowloon",
       directionsTitle: "Getting here",
       directionsBefore:

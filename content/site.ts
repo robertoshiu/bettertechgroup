@@ -7,7 +7,7 @@ import type { NavItem, Service, SiteContent, Stat } from "./types";
 export const siteMeta = {
   // 正式站網址（GitHub Pages 專案頁，含 basePath，無尾斜線）
   url: "https://robertoshiu.github.io/bettertechgroup",
-  email: "Masuhiro@bettertechgroup.com",
+  email: "kerwin@better-science-technology.com",
   phone: "+86-136-3266-5441",
   phoneHref: "tel:+8613632665441",
 } as const;
@@ -22,8 +22,8 @@ const addressParts = {
 
 export const site: SiteContent = {
   ...siteMeta,
-  nameZh: "倍特爾科技集團有限公司",
-  nameEn: "BETTER SCIENCE TECHNOLOGY GROUP CO., LIMITED",
+  nameZh: "倍特爾科技有限公司",
+  nameEn: "BETTER SCIENCE TECHNOLOGY CO., LIMITED",
   brand: "BETTER",
   tagline: "先進製程設備 × AI，一站到位",
   address: `${addressParts.addressRegion}${addressParts.addressLocality}${addressParts.streetAddress}`,
@@ -37,6 +37,7 @@ export const nav: NavItem[] = [
   { label: "製程設備", href: "/equipment" },
   { label: "AI 智慧製造", href: "/ai" },
   { label: "服務項目", href: "/services" },
+  { label: "智慧眼鏡", href: "/ar-vr" },
   { label: "聯絡我們", href: "/contact" },
 ];
 

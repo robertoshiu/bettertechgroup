@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import type {
   EquipmentSegment,
   NavItem,
@@ -10,7 +11,15 @@ import type {
   SiteContent,
 } from "@/content/types";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
-import { localePath, type Locale } from "@/lib/i18n";
+import { localePath, splitLocale, type Locale } from "@/lib/i18n";
+
+/** 導覽項目是否為目前頁面；/equipment 對子頁（/equipment/*）也視為啟用 */
+function isNavActive(href: string, path: string): boolean {
+  if (href === "/equipment") {
+    return path === "/equipment" || path.startsWith("/equipment/");
+  }
+  return path === href || path === `${href}/`;
+}
 
 export default function Navbar({
   locale,
@@ -28,6 +37,7 @@ export default function Navbar({
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const { path } = splitLocale(usePathname());
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -81,7 +91,7 @@ export default function Navbar({
             width={40}
             height={40}
             priority
-            className="rounded-full ring-1 ring-white/10 transition-shadow group-hover:shadow-[0_0_18px_rgba(56,189,248,0.35)]"
+            className="rounded-lg ring-1 ring-white/10 transition-shadow group-hover:shadow-[0_0_18px_rgba(56,189,248,0.35)]"
           />
           <span className="text-sm font-bold leading-none tracking-wide">
             {ui.brandFirst ? (
@@ -106,7 +116,7 @@ export default function Navbar({
 
         {/* 桌面導覽（「聯絡我們」由右側 CTA 按鈕呈現，導覽列不重複） */}
         <nav
-          className="hidden items-center gap-7 md:flex"
+          className="hidden items-center gap-6 md:flex"
           aria-label={ui.primaryMenuLabel}
         >
           {nav.filter((item) => item.href !== "/contact").map((item) =>
@@ -114,26 +124,39 @@ export default function Navbar({
               <div key={item.href} className="group relative">
                 <Link
                   href={localePath(locale, item.href)}
-                  className="py-2 text-sm text-muted transition-colors hover:text-body"
+                  aria-current={
+                    isNavActive(item.href, path) ? "page" : undefined
+                  }
+                  className={`py-2 text-sm transition-colors hover:text-body ${
+                    isNavActive(item.href, path) ? "text-body" : "text-muted"
+                  }`}
                 >
                   {item.label}
                 </Link>
                 <div className="invisible absolute left-1/2 top-full w-64 -translate-x-1/2 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   <ul className="rounded-xl border border-line bg-surface p-2 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
-                    {segments.map((seg) => (
-                      <li key={seg.slug}>
-                        <Link
-                          href={localePath(locale, `/equipment/${seg.slug}`)}
-                          className="flex items-baseline gap-2 rounded-lg px-3 py-2 text-sm text-muted hover:bg-line/50 hover:text-body"
-                        >
-                          <span className="font-latin text-xs text-accent">
-                            {seg.no}
-                          </span>
-                          {seg.nameZh}
-                          <span className="font-latin text-xs">{seg.nameEn}</span>
-                        </Link>
-                      </li>
-                    ))}
+                    {segments.map((seg) => {
+                      const segHref = `/equipment/${seg.slug}`;
+                      const segActive =
+                        path === segHref || path === `${segHref}/`;
+                      return (
+                        <li key={seg.slug}>
+                          <Link
+                            href={localePath(locale, segHref)}
+                            aria-current={segActive ? "page" : undefined}
+                            className={`flex items-baseline gap-2 rounded-lg px-3 py-2 text-sm hover:bg-line/50 hover:text-body ${
+                              segActive ? "text-body" : "text-muted"
+                            }`}
+                          >
+                            <span className="font-latin text-xs text-accent">
+                              {seg.no}
+                            </span>
+                            {seg.nameZh}
+                            <span className="font-latin text-xs">{seg.nameEn}</span>
+                          </Link>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </div>
@@ -141,7 +164,10 @@ export default function Navbar({
               <Link
                 key={item.href}
                 href={localePath(locale, item.href)}
-                className="text-sm text-muted transition-colors hover:text-body"
+                aria-current={isNavActive(item.href, path) ? "page" : undefined}
+                className={`text-sm transition-colors hover:text-body ${
+                  isNavActive(item.href, path) ? "text-body" : "text-muted"
+                }`}
               >
                 {item.label}
               </Link>
@@ -173,7 +199,7 @@ export default function Navbar({
       {open && (
         <nav
           id="mobile-menu"
-          className="border-t border-line bg-ink/95 px-6 py-4 backdrop-blur-md md:hidden"
+          className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-line bg-ink/95 px-6 py-4 backdrop-blur-md md:hidden"
           aria-label={ui.mobileMenuLabel}
         >
           {nav.map((item) => (
@@ -181,7 +207,10 @@ export default function Navbar({
               key={item.href}
               href={localePath(locale, item.href)}
               onClick={() => setOpen(false)}
-              className="block py-3 text-muted hover:text-body"
+              aria-current={isNavActive(item.href, path) ? "page" : undefined}
+              className={`block py-3 hover:text-body ${
+                isNavActive(item.href, path) ? "text-body" : "text-muted"
+              }`}
             >
               {item.label}
             </Link>

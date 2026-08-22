@@ -31,9 +31,16 @@ for y in range(0, H, 48):
     gd.line([(0, y), (W, y)], fill=GRID)
 canvas = Image.alpha_composite(canvas.convert("RGBA"), grid).convert("RGB")
 
-# 左側 logo（透明去背，直接貼上）
-logo = Image.open("logo.png").convert("RGBA").resize((300, 300), Image.LANCZOS)
-canvas.paste(logo, (96, (H - 300) // 2), logo)
+# 左側 logo：新版 logo.png 為白底方形，貼成白色圓角卡片才不會在深色底上顯得生硬
+CARD = 300
+RADIUS = 24
+SS = 4  # 圓角遮罩超取樣，避免鋸齒
+logo = Image.open("logo.png").convert("RGB").resize((CARD, CARD), Image.LANCZOS)
+mask = Image.new("L", (CARD * SS, CARD * SS), 0)
+ImageDraw.Draw(mask).rounded_rectangle(
+    [(0, 0), (CARD * SS - 1, CARD * SS - 1)], radius=RADIUS * SS, fill=255
+)
+canvas.paste(logo, (96, (H - CARD) // 2), mask.resize((CARD, CARD), Image.LANCZOS))
 
 # 右側文字：中文品牌名 / 英文全名 / 標語
 draw = ImageDraw.Draw(canvas)
@@ -42,10 +49,10 @@ name_zh = ImageFont.truetype(FONT_BOLD, 72)
 name_en = ImageFont.truetype(FONT_REG, 28)
 tagline = ImageFont.truetype(FONT_REG, 30)
 
-draw.text((text_x, 246), "倍特爾科技集團", font=name_zh, fill=BODY, anchor="ls")
+draw.text((text_x, 246), "倍特爾科技", font=name_zh, fill=BODY, anchor="ls")
 draw.text(
     (text_x, 300),
-    "BETTER Science Technology Group",
+    "BETTER Science Technology",
     font=name_en,
     fill=ACCENT,
     anchor="ls",

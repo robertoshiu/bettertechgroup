@@ -30,7 +30,7 @@ export default function Footer({
               alt={ui.logoAlt}
               width={36}
               height={36}
-              className="rounded-full ring-1 ring-white/10"
+              className="rounded-lg ring-1 ring-white/10"
             />
             <div>
               <p className="font-bold">{site.nameZh}</p>
@@ -92,14 +92,14 @@ export default function Footer({
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex transition-opacity hover:opacity-80"
-            aria-label="顯藝科技"
+            aria-label={ui.creditName}
           >
             <Image
               src="/brand/xyl-logo.png"
-              alt="顯藝科技"
-              width={124}
-              height={96}
-              className="h-8 w-auto rounded-md ring-1 ring-white/10"
+              alt={ui.creditName}
+              width={371}
+              height={288}
+              className="h-24 w-auto rounded-md ring-1 ring-white/10"
             />
           </a>
         </p>

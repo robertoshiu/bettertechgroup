@@ -18,6 +18,7 @@ cartoon, illustration, text, watermark, logo, people faces close-up, cluttered b
 - 品牌原則：深色科技底 + 晶圓虹彩點綴；避免滿版彩虹；畫面保持簡約。
 - 尺寸規範：Hero 圖 21:9 或 16:9（≥2560px 寬）、卡片圖 4:3（≥1200px）、人像 3:4、OG 圖 1200×630。輸出後轉 WebP/AVIF。
 - 注意：所有提示詞產生之圖片不得包含任何原廠商標（NIKON、CANON 等品牌牆一律以純文字呈現）。
+- AR/VR 智慧眼鏡素材提示詞另見 MEDIA_PROMPTS_ARVR.md。
 
 ---
 
@@ -183,7 +184,7 @@ A clean warehouse inspection scene: a semiconductor process tool covered in anti
 Professional rigging team moving a large semiconductor equipment crate in a cleanroom airlock, the tool secured on an air-ride pallet with shock-absorbing packaging, workers in cleanroom suits guiding it carefully, dark industrial setting with soft cyan safety lights, cinematic documentary style, photorealistic, 8k --ar 16:9
 ```
 
-目前頁面暫用 `/media/m-eq-00.webp`，待生成後放回。
+已產出實圖並換回 `/media/m-svc-02.webp`。
 
 ### M-SVC-03 — 先進製程技術導入（16:9）
 
@@ -191,7 +192,7 @@ Professional rigging team moving a large semiconductor equipment crate in a clea
 Two engineers in cleanroom suits reviewing process recipe charts on a large wall-mounted monitor beside a lithography track tool, the screen showing abstract wafer maps and yield curves in cyan and green, dark cleanroom ambiance with rainbow wafer reflections, over-the-shoulder angle, no readable text on screen, photorealistic, 8k --ar 16:9
 ```
 
-目前頁面暫用 `/media/m-ai-02.webp`，待生成後放回。
+已產出實圖並換回 `/media/m-svc-03.webp`。
 
 ### M-SVC-04 — 人才培訓（16:9）
 
@@ -199,7 +200,7 @@ Two engineers in cleanroom suits reviewing process recipe charts on a large wall
 A small group of trainees in cleanroom suits gathered around an open semiconductor equipment module during a hands-on training session, an instructor pointing at internal components, tablets in hand, dark training bay with focused warm task lighting and cyan accents, documentary editorial style, photorealistic, 8k --ar 16:9
 ```
 
-目前頁面暫用 `/media/m-about-01.webp`，待生成後放回。
+已產出實圖並換回 `/media/m-svc-04.webp`。
 
 ---
 
@@ -211,7 +212,7 @@ A small group of trainees in cleanroom suits gathered around an open semiconduct
 Evening cityscape of Jordan district Kowloon Hong Kong with dense neon-lit commercial buildings seen from a high floor, deep blue twilight sky, office windows glowing warm amber and cyan, slight aerial haze, cinematic minimal composition with calm negative space at top, photorealistic, 8k --ar 16:9
 ```
 
-目前頁面暫用 `/media/m-about-03.webp`，待生成後放回。
+已產出實圖並換回 `/media/m-contact-01.webp`。
 
 ---
 
@@ -247,4 +248,4 @@ A thin ring of rainbow-iridescent light drawing itself into a circle like a wafe
 - Hero 圖需於左側（首頁）或上方保留暗色留白供文字疊加；必要時以 CSS 疊加 `linear-gradient(90deg, #0A0E17 20%, transparent 60%)` 壓暗。
 - 影片一律輸出兩版：原片（備用）與壓縮版（H.265/WebM，≤8MB，無聲、`muted loop playsinline`）。
 - 所有產出圖片轉 WebP（品質 82）+ 提供 2x 解析度；檔名對應編號（如 `m-eq-01.webp`）。
-- 肖像（M-ABOUT-02）與城市圖（M-CONTACT-01）上線前優先替換為實拍素材。
+- 肖像（M-ABOUT-02）上線前優先替換為實拍素材。

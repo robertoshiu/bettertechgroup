@@ -140,6 +140,8 @@ export interface FooterUi {
   copyright: string;
   /** 網站設計出處前綴（結尾不含公司名，公司名以顯藝科技 logo 圖片呈現） */
   credit: string;
+  /** 設計公司名，用於 logo 連結的無障礙名稱 */
+  creditName: string;
 }
 
 /** 跨頁共用（設備卡片同時出現在首頁與製程設備頁） */
@@ -268,6 +270,17 @@ export interface ServicesUi {
   cta: { title: string; desc: string };
 }
 
+/** AR/VR 智慧眼鏡應用頁：四個應用情境卡片 + 導入流程 + CTA */
+export interface ArVrUi {
+  meta: { title: string; description: string };
+  hero: { eyebrow: string; title: string; desc: string; heroAlt: string };
+  /** 四個應用情境；image 與語系無關 */
+  apps: { title: string; desc: string; image: string; alt: string }[];
+  /** steps 為四個導入階段 */
+  flow: { eyebrow: string; title: string; desc: string; steps: string[] };
+  cta: { title: string; desc: string; button: string };
+}
+
 export interface ContactFormUi {
   categories: string[];
   labelName: string;
@@ -346,6 +359,7 @@ export interface UiStrings {
   equipmentSegment: EquipmentSegmentUi;
   ai: AiUi;
   services: ServicesUi;
+  arvr: ArVrUi;
   contact: ContactUi;
   benchmark: BenchmarkUi;
   notFound: NotFoundUi;

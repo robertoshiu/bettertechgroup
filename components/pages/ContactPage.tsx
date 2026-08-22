@@ -83,14 +83,14 @@ export default function ContactPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* 據點地圖意象 + 交通說明 */}
+      {/* 據點城市意象 + 交通說明 */}
       <section className="border-t border-line bg-surface/40">
         <div className="mx-auto max-w-[1200px] px-6 py-24 md:py-32">
           <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
             <FadeUp>
               <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-line">
                 <Image
-                  src="/media/m-about-03.webp"
+                  src="/media/m-contact-01.webp"
                   alt={t.mapImageAlt}
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"

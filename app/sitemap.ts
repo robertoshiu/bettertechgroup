@@ -10,6 +10,7 @@ const paths = [
   "/equipment",
   "/ai",
   "/services",
+  "/ar-vr",
   "/contact",
   ...equipmentSlugs.map((slug) => `/equipment/${slug}`),
 ];

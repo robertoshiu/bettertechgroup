@@ -14,8 +14,8 @@ import type { Content } from "../types";
 const content: Content = {
   site: {
     ...siteMeta,
-    nameZh: "倍特爾科技集団有限公司",
-    nameEn: "BETTER SCIENCE TECHNOLOGY GROUP CO., LIMITED",
+    nameZh: "倍特爾科技有限公司",
+    nameEn: "BETTER SCIENCE TECHNOLOGY CO., LIMITED",
     brand: "BETTER",
     tagline: "先端プロセス装置 × AI をワンストップで",
     address: "香港 九龍 佐敦道5号 至秀商業大厦10階",
@@ -34,6 +34,7 @@ const content: Content = {
     { label: "プロセス装置", href: "/equipment" },
     { label: "AI スマート製造", href: "/ai" },
     { label: "サービス", href: "/services" },
+    { label: "スマートグラス", href: "/ar-vr" },
     { label: "お問い合わせ", href: "/contact" },
   ],
 
@@ -570,15 +571,15 @@ const content: Content = {
 
   ui: {
     meta: {
-      titleTemplate: "%s｜BETTER 倍特爾科技集団",
+      titleTemplate: "%s｜BETTER 倍特爾科技",
       titleDefault: "{nameZh}｜{brand} — {tagline}",
       ogTitle: "{nameZh}｜{brand}",
     },
 
     nav: {
-      wordmark: "倍特爾科技集団",
+      wordmark: "倍特爾科技",
       brandFirst: false,
-      logoAlt: "倍特爾科技集団のロゴ",
+      logoAlt: "倍特爾科技のロゴ",
       homeAriaLabel: "ホーム",
       primaryMenuLabel: "メインメニュー",
       mobileMenuLabel: "モバイル用メインメニュー",
@@ -589,12 +590,13 @@ const content: Content = {
     },
 
     footer: {
-      logoAlt: "倍特爾科技集団のロゴ",
+      logoAlt: "倍特爾科技のロゴ",
       navLabel: "フッターナビゲーション",
       linksTitle: "リンク",
       contactTitle: "連絡先",
       copyright: "© {year} {company}",
       credit: "Webデザイン：",
+      creditName: "顯藝科技",
     },
 
     common: {
@@ -604,7 +606,7 @@ const content: Content = {
     },
 
     home: {
-      heroEyebrow: "BETTER SCIENCE TECHNOLOGY GROUP",
+      heroEyebrow: "BETTER SCIENCE TECHNOLOGY",
       heroTitleBefore: "先端プロセス装置 × ",
       heroTitleAccent: "AI",
       heroTitleAfter: " をワンストップで",
@@ -676,13 +678,13 @@ const content: Content = {
     about: {
       metaTitle: "会社概要",
       metaDescription:
-        "倍特爾科技集団は香港・佐敦を拠点に、日系の先端半導体装置と大中華圏の製造をつなぎ、装置調達、解体・据付と輸送、技術導入、人材育成、AI 応用という 5 つの事業領域を提供します。",
+        "倍特爾科技は香港・佐敦を拠点に、日系の先端半導体装置と大中華圏の製造をつなぎ、装置調達、解体・据付と輸送、技術導入、人材育成、AI 応用という 5 つの事業領域を提供します。",
       heroEyebrow: "About Us",
       heroTitle: "香港を拠点に、日系の先端装置と大中華圏の製造をつなぐ",
       heroImageAlt: "半導体クリーンルームの通路のイメージ",
       company: { eyebrow: "Company", title: "会社紹介" },
       intro1:
-        "倍特爾科技集団（{brand}）は香港・九龍の佐敦に拠点を構え、日本の装置メーカーと大中華圏の製造拠点を結ぶ要衝に位置しています。当社は先端半導体装置のライフサイクル全体にわたるサービスに注力し、調達から据付・量産までを一つのチームが一貫して担当します。",
+        "倍特爾科技（{brand}）は香港・九龍の佐敦に拠点を構え、日本の装置メーカーと大中華圏の製造拠点を結ぶ要衝に位置しています。当社は先端半導体装置のライフサイクル全体にわたるサービスに注力し、調達から据付・量産までを一つのチームが一貫して担当します。",
       intro2:
         "先端プロセスと AI スマート製造の潮流を踏まえ、当社は 5 つの事業領域でファウンドリ、IDM、OSAT のお客様にご対応します。",
       directions: [
@@ -734,7 +736,7 @@ const content: Content = {
     equipment: {
       metaTitle: "プロセス装置",
       metaDescription:
-        "倍特爾科技集団は、先端半導体の主要9プロセス装置——リソグラフィ、エッチング、CVD、ベーク、イオン注入、CMP、洗浄、検査、フォトマスク——の調達、解体・据付と輸送、AI 統合サービスを提供します。",
+        "倍特爾科技は、先端半導体の主要9プロセス装置——リソグラフィ、エッチング、CVD、ベーク、イオン注入、CMP、洗浄、検査、フォトマスク——の調達、解体・据付と輸送、AI 統合サービスを提供します。",
       heroEyebrow: "Equipment",
       heroTitle: "主要9プロセス装置",
       heroDesc:
@@ -917,7 +919,7 @@ const content: Content = {
     services: {
       metaTitle: "サービス",
       metaDescription:
-        "倍特爾科技集団の 4 大サービス：装置調達、解体・据付と輸送、先端プロセス技術の導入、人材育成。先端半導体装置のライフサイクル全体を網羅します。",
+        "倍特爾科技の 4 大サービス：装置調達、解体・据付と輸送、先端プロセス技術の導入、人材育成。先端半導体装置のライフサイクル全体を網羅します。",
       heroEyebrow: "Services",
       heroTitle: "サービス",
       heroDesc:
@@ -937,8 +939,8 @@ const content: Content = {
           ],
         },
         {
-          image: "/media/m-eq-00.webp",
-          alt: "解体・据付と輸送 — ウェーハ工場の装置エリアと天井搬送のイメージ",
+          image: "/media/m-svc-02.webp",
+          alt: "解体・据付と輸送 — クリーンルームでの梱包装置搬送のイメージ",
           steps: [
             "現地調査と解体計画の策定",
             "クリーンルーム対応の解体とラベリング",
@@ -949,8 +951,8 @@ const content: Content = {
           ],
         },
         {
-          image: "/media/m-ai-02.webp",
-          alt: "先端プロセス技術の導入 — 装置のデジタルツインとプロセス解析のイメージ",
+          image: "/media/m-svc-03.webp",
+          alt: "先端プロセス技術の導入 — ウェーハ工程データを確認するエンジニアのイメージ",
           steps: [
             "プロセス現状の棚卸しとギャップ分析",
             "プロセスレシピの移管とローカライズ",
@@ -960,8 +962,8 @@ const content: Content = {
           ],
         },
         {
-          image: "/media/m-about-01.webp",
-          alt: "人材育成 — クリーンルームでのエンジニア実地作業のイメージ",
+          image: "/media/m-svc-04.webp",
+          alt: "人材育成 — 装置を用いた実地研修のイメージ",
           steps: [
             "研修ニーズのヒアリング",
             "カリキュラム設計と教材のカスタマイズ",
@@ -976,10 +978,67 @@ const content: Content = {
       },
     },
 
+    arvr: {
+      meta: {
+        title: "スマートグラス活用",
+        description:
+          "倍特爾科技は AR/VR スマートグラスを半導体工場の現場に導入し、AR 遠隔保守支援、VR クリーンルーム実践トレーニング、AR 点検・SOP ガイド、デジタルツイン AR 可視化という 4 つの活用シーンをご提供します。",
+      },
+      hero: {
+        eyebrow: "AR / VR",
+        title: "AR/VR スマートグラス活用",
+        desc: "AR/VR スマートグラスをウェーハ工場の日常へ —— 遠隔保守支援やクリーンルームでの実践トレーニングから、製造ラインの点検、デジタルツインの可視化まで。エンジニアリングの知見を、現場のすべての目にリアルタイムで届けます。",
+        heroAlt:
+          "クリーンルームの装置前で AR スマートグラスを装着して作業するエンジニアのイメージ",
+      },
+      apps: [
+        {
+          title: "AR 遠隔保守支援",
+          desc: "一人称視点の映像をリアルタイムに共有し、メーカーのエンジニアが遠隔から該当箇所をマーキングして手順を指示。装置の停止時間と出張の待ち時間を大幅に短縮します。",
+          image: "/media/m-arvr-02.webp",
+          alt: "AR 遠隔保守支援 — 一人称視点の映像共有と遠隔マーキングのイメージ",
+        },
+        {
+          title: "VR クリーンルーム実践トレーニング",
+          desc: "装置操作と安全シナリオを高い再現度で訓練でき、製造ラインの実機を占有しません。新入社員も配属前に繰り返し演習できます。",
+          image: "/media/m-arvr-03.webp",
+          alt: "VR クリーンルーム実践トレーニング — 仮想装置の操作演習のイメージ",
+        },
+        {
+          title: "AR 点検・SOP ガイド",
+          desc: "作業指示を視野に順次オーバーレイ表示し、点検ポイントの自動記録と電子承認に対応。点検漏れと紙ベースの運用をなくします。",
+          image: "/media/m-arvr-04.webp",
+          alt: "AR 点検・SOP ガイド — 作業指示を視野にオーバーレイ表示するイメージ",
+        },
+        {
+          title: "デジタルツイン AR 可視化",
+          desc: "装置のリアルタイムパラメータと健全性を実機に直接重ねて表示。異常のホットスポットが一目でわかり、判断を速めます。",
+          image: "/media/m-arvr-05.webp",
+          alt: "デジタルツイン AR 可視化 — 装置のリアルタイムパラメータを実機に重ねるイメージ",
+        },
+      ],
+      flow: {
+        eyebrow: "Deployment",
+        title: "導入フロー",
+        desc: "活用シーンの定義から全工場展開まで 4 段階で、スマートグラスを現場の日常ツールとして定着させます。",
+        steps: [
+          "ニーズの棚卸しと活用シーンの定義",
+          "ハードウェア選定とネットワーク環境の評価",
+          "システム統合とコンテンツ制作",
+          "パイロット検証と全工場展開",
+        ],
+      },
+      cta: {
+        title: "貴社の工場にスマートグラスを導入しませんか？",
+        desc: "現場の状況と課題をお知らせいただければ、当社チームが最適なハードウェア構成と導入ステップを評価します。",
+        button: "お問い合わせ",
+      },
+    },
+
     contact: {
       metaTitle: "お問い合わせ",
       metaDescription:
-        "倍特爾科技集団へのお問い合わせ：装置調達、解体・据付と輸送、技術導入、人材育成、AI 応用に関するお見積り。{address}。",
+        "倍特爾科技へのお問い合わせ：装置調達、解体・据付と輸送、技術導入、人材育成、AI 応用に関するお見積り。{address}。",
       heroEyebrow: "Contact",
       heroTitle: "お問い合わせ",
       heroDesc:
@@ -988,7 +1047,8 @@ const content: Content = {
       labelAddress: "住所",
       labelPhone: "携帯電話",
       labelEmail: "メール",
-      mapImageAlt: "佐敦エリアの抽象地図イメージ（至秀商業大厦の位置を表示）",
+      mapImageAlt:
+        "香港・九龍佐敦エリアの夜景俯瞰。密集したビル群のネオン看板と遠景のビクトリア・ハーバーのスカイライン",
       directionsEyebrow: "Location — Jordan, Kowloon",
       directionsTitle: "アクセス",
       directionsBefore: "拠点は香港・九龍の佐敦にあります。MTR 荃湾線で",

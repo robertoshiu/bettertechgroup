@@ -16,7 +16,7 @@ export default function EquipmentCard({
   return (
     <Link
       href={localePath(locale, `/equipment/${seg.slug}`)}
-      className="group relative overflow-hidden rounded-xl border border-line bg-surface transition-transform hover:-translate-y-1"
+      className="group relative overflow-hidden rounded-xl border border-line bg-surface transition-transform hover:-translate-y-1 focus-visible:-translate-y-1"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-ink">
         <Image
@@ -46,7 +46,7 @@ export default function EquipmentCard({
             <Chip key={a.model}>{a.model}</Chip>
           ))}
         </div>
-        <p className="mt-4 text-sm text-accent opacity-0 transition-opacity group-hover:opacity-100">
+        <p className="mt-4 text-sm text-accent opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
           {ui.segmentCardCta}
         </p>
       </div>

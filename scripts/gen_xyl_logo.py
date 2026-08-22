@@ -2,7 +2,7 @@
 
 xyl-logo.png 為 1024×1024 白底金色 XYL 字樣（含倒影與「顯藝科技」黑字）；
 以「任一色版 < 245」為門檻找出內容邊界框，外擴約 2% 留白後裁切，
-再以 LANCZOS 縮放到高度 96px（等比例縮放寬度），輸出至 public/brand/。
+再以 LANCZOS 縮放到高度 288px（等比例縮放寬度），輸出至 public/brand/。
 """
 import os
 
@@ -11,7 +11,7 @@ from PIL import Image, ImageChops
 SRC = "images/xyl-logo.png"
 DST = "public/brand/xyl-logo.png"
 THRESHOLD = 245
-TARGET_HEIGHT = 96
+TARGET_HEIGHT = 288
 
 logo = Image.open(SRC).convert("RGB")
 

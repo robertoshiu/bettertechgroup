@@ -21,8 +21,8 @@ const addressParts = {
 const content: Content = {
   site: {
     ...siteMeta,
-    nameZh: "倍特尔科技集团有限公司",
-    nameEn: "BETTER SCIENCE TECHNOLOGY GROUP CO., LIMITED",
+    nameZh: "倍特尔科技有限公司",
+    nameEn: "BETTER SCIENCE TECHNOLOGY CO., LIMITED",
     brand: "BETTER",
     tagline: "先进制程设备 × AI，一站到位",
     address: `${addressParts.addressRegion}${addressParts.addressLocality}${addressParts.streetAddress}`,
@@ -36,6 +36,7 @@ const content: Content = {
     { label: "工艺设备", href: "/equipment" },
     { label: "AI 智能制造", href: "/ai" },
     { label: "服务项目", href: "/services" },
+    { label: "智能眼镜", href: "/ar-vr" },
     { label: "联系我们", href: "/contact" },
   ],
 
@@ -543,15 +544,15 @@ const content: Content = {
 
   ui: {
     meta: {
-      titleTemplate: "%s｜BETTER 倍特尔科技集团",
+      titleTemplate: "%s｜BETTER 倍特尔科技",
       titleDefault: "{nameZh}｜{brand} — {tagline}",
       ogTitle: "{nameZh}｜{brand}",
     },
 
     nav: {
-      wordmark: "倍特尔科技集团",
+      wordmark: "倍特尔科技",
       brandFirst: false,
-      logoAlt: "倍特尔科技集团标志",
+      logoAlt: "倍特尔科技标志",
       homeAriaLabel: "首页",
       primaryMenuLabel: "主菜单",
       mobileMenuLabel: "移动端主菜单",
@@ -562,12 +563,13 @@ const content: Content = {
     },
 
     footer: {
-      logoAlt: "倍特尔科技集团标志",
+      logoAlt: "倍特尔科技标志",
       navLabel: "页脚导航",
       linksTitle: "链接",
       contactTitle: "联系",
       copyright: "© {year} {company}",
       credit: "网站设计：",
+      creditName: "顯藝科技",
     },
 
     common: {
@@ -577,7 +579,7 @@ const content: Content = {
     },
 
     home: {
-      heroEyebrow: "BETTER SCIENCE TECHNOLOGY GROUP",
+      heroEyebrow: "BETTER SCIENCE TECHNOLOGY",
       heroTitleBefore: "先进制程设备 × ",
       heroTitleAccent: "AI",
       heroTitleAfter: "，一站到位",
@@ -641,13 +643,13 @@ const content: Content = {
     about: {
       metaTitle: "关于我们",
       metaDescription:
-        "倍特尔科技集团以香港佐敦为枢纽，连接日系先进半导体设备与大中华制造，提供设备采购、拆装机运输、技术导入、人才培训与 AI 应用五大经营方向。",
+        "倍特尔科技以香港佐敦为枢纽，连接日系先进半导体设备与大中华制造，提供设备采购、拆装机运输、技术导入、人才培训与 AI 应用五大经营方向。",
       heroEyebrow: "About Us",
       heroTitle: "以香港为枢纽，连接日系先进设备与大中华制造",
       heroImageAlt: "半导体洁净室走廊意象",
       company: { eyebrow: "Company", title: "公司简介" },
       intro1:
-        "倍特尔科技集团（{brand}）据点位于香港九龙佐敦，地处连接日本设备原厂与大中华制造基地的核心位置。我们专注于先进半导体设备的完整生命周期服务，从源头采购到装机量产，由同一支团队全程负责。",
+        "倍特尔科技（{brand}）据点位于香港九龙佐敦，地处连接日本设备原厂与大中华制造基地的核心位置。我们专注于先进半导体设备的完整生命周期服务，从源头采购到装机量产，由同一支团队全程负责。",
       intro2:
         "面对先进制程与 AI 智能制造的浪潮，我们以五大经营方向服务晶圆代工、IDM 与封测客户：",
       directions: [
@@ -683,7 +685,7 @@ const content: Content = {
     equipment: {
       metaTitle: "工艺设备",
       metaDescription:
-        "倍特尔科技集团提供先进半导体九大主工艺设备——光刻、刻蚀、CVD、烘烤、离子注入、CMP、清洗、检测、掩模版——的采购、拆装机运输与 AI 整合服务。",
+        "倍特尔科技提供先进半导体九大主工艺设备——光刻、刻蚀、CVD、烘烤、离子注入、CMP、清洗、检测、掩模版——的采购、拆装机运输与 AI 整合服务。",
       heroEyebrow: "Equipment",
       heroTitle: "九大主工艺设备",
       heroDesc:
@@ -865,7 +867,7 @@ const content: Content = {
     services: {
       metaTitle: "服务项目",
       metaDescription:
-        "倍特尔科技集团四大服务：设备采购、拆装机及运输、先进制程技术导入、人才培训，涵盖先进半导体设备完整生命周期。",
+        "倍特尔科技四大服务：设备采购、拆装机及运输、先进制程技术导入、人才培训，涵盖先进半导体设备完整生命周期。",
       heroEyebrow: "Services",
       heroTitle: "服务项目",
       heroDesc:
@@ -885,8 +887,8 @@ const content: Content = {
           ],
         },
         {
-          image: "/media/m-eq-00.webp",
-          alt: "拆装机及运输 — 晶圆厂机台区与天车搬运意象",
+          image: "/media/m-svc-02.webp",
+          alt: "拆装机及运输 — 洁净室团队包装机台搬运意象",
           steps: [
             "现场勘查与拆机规划",
             "洁净室级拆机与标识",
@@ -897,8 +899,8 @@ const content: Content = {
           ],
         },
         {
-          image: "/media/m-ai-02.webp",
-          alt: "先进制程技术导入 — 机台数字孪生与工艺分析意象",
+          image: "/media/m-svc-03.webp",
+          alt: "先进制程技术导入 — 工程师查看晶圆工艺数据意象",
           steps: [
             "工艺现状盘点与差距分析",
             "工艺 recipe 迁移与本地化",
@@ -908,8 +910,8 @@ const content: Content = {
           ],
         },
         {
-          image: "/media/m-about-01.webp",
-          alt: "人才培训 — 洁净室工程师实地操作意象",
+          image: "/media/m-svc-04.webp",
+          alt: "人才培训 — 工程师团队机台实操教学意象",
           steps: [
             "培训需求访谈",
             "课程规划与教材定制",
@@ -924,10 +926,66 @@ const content: Content = {
       },
     },
 
+    arvr: {
+      meta: {
+        title: "智能眼镜应用",
+        description:
+          "倍特尔科技将 AR/VR 智能眼镜导入半导体厂务现场，涵盖 AR 远程维修支持、VR 洁净室仿真培训、AR 巡检与 SOP 导引，以及数字孪生 AR 可视化四大应用。",
+      },
+      hero: {
+        eyebrow: "AR / VR",
+        title: "AR/VR 智能眼镜应用",
+        desc: "把 AR/VR 智能眼镜带进晶圆厂日常——从远程维修支持、洁净室仿真培训到产线巡检与数字孪生可视化。让工程知识实时抵达现场每一双眼睛。",
+        heroAlt: "工程师佩戴 AR 智能眼镜于洁净室机台前作业意象",
+      },
+      apps: [
+        {
+          title: "AR 远程维修支持",
+          desc: "第一视角画面实时共享，原厂工程师远程圈选标注、逐步指导，大幅缩短设备停机与差旅等待时间。",
+          image: "/media/m-arvr-02.webp",
+          alt: "AR 远程维修支持 — 第一视角画面共享与远程标注意象",
+        },
+        {
+          title: "VR 洁净室仿真培训",
+          desc: "高仿真设备操作与安全场景培训，不占用产线机台，新员工上线前即可反复演练。",
+          image: "/media/m-arvr-03.webp",
+          alt: "VR 洁净室仿真培训 — 虚拟机台操作演练意象",
+        },
+        {
+          title: "AR 巡检与 SOP 导引",
+          desc: "作业指示逐步叠加于视野，巡检点自动记录与电子签核，杜绝漏检与纸质作业。",
+          image: "/media/m-arvr-04.webp",
+          alt: "AR 巡检与 SOP 导引 — 作业指示叠加于视野意象",
+        },
+        {
+          title: "数字孪生 AR 可视化",
+          desc: "机台实时参数与健康状态直接叠加于实体设备，异常热区一目了然，决策更快。",
+          image: "/media/m-arvr-05.webp",
+          alt: "数字孪生 AR 可视化 — 机台实时参数叠加于实体设备意象",
+        },
+      ],
+      flow: {
+        eyebrow: "Deployment",
+        title: "导入流程",
+        desc: "四个阶段，从场景定义到全厂推广，让智能眼镜真正落地成为现场的日常工具。",
+        steps: [
+          "需求盘点与场景定义",
+          "硬件选型与网络环境评估",
+          "系统集成与内容制作",
+          "试点验证与全厂推广",
+        ],
+      },
+      cta: {
+        title: "想在你的厂区导入智能眼镜？",
+        desc: "告诉我们你的现场应用场景与痛点，由团队评估最适合的硬件组合与导入节奏。",
+        button: "联系我们",
+      },
+    },
+
     contact: {
       metaTitle: "联系我们",
       metaDescription:
-        "联系倍特尔科技集团：设备采购、拆装机运输、技术导入、人才培训与 AI 应用询价。{address}。",
+        "联系倍特尔科技：设备采购、拆装机运输、技术导入、人才培训与 AI 应用询价。{address}。",
       heroEyebrow: "Contact",
       heroTitle: "联系我们",
       heroDesc:
@@ -936,7 +994,7 @@ const content: Content = {
       labelAddress: "地址",
       labelPhone: "手机",
       labelEmail: "邮箱",
-      mapImageAlt: "佐敦街区抽象地图意象，标示至秀商业大厦位置",
+      mapImageAlt: "香港九龙佐敦街区入夜鸟瞰，密集楼群霓虹招牌与远方维多利亚港天际线",
       directionsEyebrow: "Location — Jordan, Kowloon",
       directionsTitle: "交通说明",
       directionsBefore: "据点位于香港九龙佐敦，乘坐港铁荃湾线至",

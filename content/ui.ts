@@ -8,15 +8,15 @@ import type { UiStrings } from "./types";
  */
 export const ui: UiStrings = {
   meta: {
-    titleTemplate: "%s｜BETTER 倍特爾科技集團",
+    titleTemplate: "%s｜BETTER 倍特爾科技",
     titleDefault: "{nameZh}｜{brand} — {tagline}",
     ogTitle: "{nameZh}｜{brand}",
   },
 
   nav: {
-    wordmark: "倍特爾科技集團",
+    wordmark: "倍特爾科技",
     brandFirst: false,
-    logoAlt: "倍特爾科技集團標誌",
+    logoAlt: "倍特爾科技標誌",
     homeAriaLabel: "首頁",
     primaryMenuLabel: "主選單",
     mobileMenuLabel: "行動版主選單",
@@ -27,12 +27,13 @@ export const ui: UiStrings = {
   },
 
   footer: {
-    logoAlt: "倍特爾科技集團標誌",
+    logoAlt: "倍特爾科技標誌",
     navLabel: "頁尾導覽",
     linksTitle: "連結",
     contactTitle: "聯絡",
     copyright: "© {year} {company}",
     credit: "網站設計：",
+    creditName: "顯藝科技",
   },
 
   common: {
@@ -42,7 +43,7 @@ export const ui: UiStrings = {
   },
 
   home: {
-    heroEyebrow: "BETTER SCIENCE TECHNOLOGY GROUP",
+    heroEyebrow: "BETTER SCIENCE TECHNOLOGY",
     heroTitleBefore: "先進製程設備 × ",
     heroTitleAccent: "AI",
     heroTitleAfter: "，一站到位",
@@ -106,13 +107,13 @@ export const ui: UiStrings = {
   about: {
     metaTitle: "關於我們",
     metaDescription:
-      "倍特爾科技集團以香港佐敦為樞紐，連結日系先進半導體設備與大中華製造，提供設備採購、拆裝機運送、技術導入、人才培訓與 AI 應用五大經營方向。",
+      "倍特爾科技以香港佐敦為樞紐，連結日系先進半導體設備與大中華製造，提供設備採購、拆裝機運送、技術導入、人才培訓與 AI 應用五大經營方向。",
     heroEyebrow: "About Us",
     heroTitle: "以香港為樞紐，連結日系先進設備與大中華製造",
     heroImageAlt: "半導體無塵室走廊意象",
     company: { eyebrow: "Company", title: "公司簡介" },
     intro1:
-      "倍特爾科技集團（{brand}）據點位於香港九龍佐敦，地處連結日本設備原廠與大中華製造基地的核心位置。我們專注於先進半導體設備的完整生命週期服務，從源頭採購到裝機量產，由同一支團隊全程負責。",
+      "倍特爾科技（{brand}）據點位於香港九龍佐敦，地處連結日本設備原廠與大中華製造基地的核心位置。我們專注於先進半導體設備的完整生命週期服務，從源頭採購到裝機量產，由同一支團隊全程負責。",
     intro2:
       "面對先進製程與 AI 智慧製造的浪潮，我們以五大經營方向服務晶圓代工、IDM 與封測客戶：",
     directions: [
@@ -148,7 +149,7 @@ export const ui: UiStrings = {
   equipment: {
     metaTitle: "製程設備",
     metaDescription:
-      "倍特爾科技集團提供先進半導體九大主製程設備——黃光、蝕刻、CVD、烘烤、離子植入、CMP、水洗、檢測、掩模版——之採購、拆裝機運送與 AI 整合服務。",
+      "倍特爾科技提供先進半導體九大主製程設備——黃光、蝕刻、CVD、烘烤、離子植入、CMP、水洗、檢測、掩模版——之採購、拆裝機運送與 AI 整合服務。",
     heroEyebrow: "Equipment",
     heroTitle: "九大主製程設備",
     heroDesc:
@@ -330,7 +331,7 @@ export const ui: UiStrings = {
   services: {
     metaTitle: "服務項目",
     metaDescription:
-      "倍特爾科技集團四大服務：設備採購、拆裝機及運送、先進製程技術導入、人才培訓，涵蓋先進半導體設備完整生命週期。",
+      "倍特爾科技四大服務：設備採購、拆裝機及運送、先進製程技術導入、人才培訓，涵蓋先進半導體設備完整生命週期。",
     heroEyebrow: "Services",
     heroTitle: "服務項目",
     heroDesc:
@@ -350,8 +351,8 @@ export const ui: UiStrings = {
         ],
       },
       {
-        image: "/media/m-eq-00.webp",
-        alt: "拆裝機及運送 — 晶圓廠機台區與天車搬運意象",
+        image: "/media/m-svc-02.webp",
+        alt: "拆裝機及運送 — 無塵室團隊包裝機台搬運意象",
         steps: [
           "現場勘查與拆機規劃",
           "無塵室級拆機與標示",
@@ -362,8 +363,8 @@ export const ui: UiStrings = {
         ],
       },
       {
-        image: "/media/m-ai-02.webp",
-        alt: "先進製程技術導入 — 機台數位孿生與製程分析意象",
+        image: "/media/m-svc-03.webp",
+        alt: "先進製程技術導入 — 工程師檢視晶圓製程數據意象",
         steps: [
           "製程現況盤點與差距分析",
           "製程 recipe 移轉與本地化",
@@ -373,8 +374,8 @@ export const ui: UiStrings = {
         ],
       },
       {
-        image: "/media/m-about-01.webp",
-        alt: "人才培訓 — 無塵室工程師實地操作意象",
+        image: "/media/m-svc-04.webp",
+        alt: "人才培訓 — 工程師團隊機台實機教學意象",
         steps: [
           "培訓需求訪談",
           "課程規劃與教材客製",
@@ -389,10 +390,66 @@ export const ui: UiStrings = {
     },
   },
 
+  arvr: {
+    meta: {
+      title: "智慧眼鏡應用",
+      description:
+        "倍特爾科技將 AR/VR 智慧眼鏡導入半導體廠務現場，涵蓋 AR 遠端維修支援、VR 無塵室擬真訓練、AR 巡檢與 SOP 導引，以及數位孿生 AR 可視化四大應用。",
+    },
+    hero: {
+      eyebrow: "AR / VR",
+      title: "AR/VR 智慧眼鏡應用",
+      desc: "將 AR/VR 智慧眼鏡帶進晶圓廠日常——從遠端維修支援、無塵室擬真訓練到產線巡檢與數位孿生可視化。讓工程知識即時抵達現場每一雙眼睛。",
+      heroAlt: "工程師配戴 AR 智慧眼鏡於無塵室機台前作業意象",
+    },
+    apps: [
+      {
+        title: "AR 遠端維修支援",
+        desc: "第一視角畫面即時共享，原廠工程師遠端圈選標註、逐步指導，大幅縮短設備停機與差旅等待時間。",
+        image: "/media/m-arvr-02.webp",
+        alt: "AR 遠端維修支援 — 第一視角畫面共享與遠端標註意象",
+      },
+      {
+        title: "VR 無塵室擬真訓練",
+        desc: "高擬真設備操作與安全情境訓練，不佔用產線機台，新進人員上線前即可反覆演練。",
+        image: "/media/m-arvr-03.webp",
+        alt: "VR 無塵室擬真訓練 — 虛擬機台操作演練意象",
+      },
+      {
+        title: "AR 巡檢與 SOP 導引",
+        desc: "作業指示逐步疊加於視野，巡檢點自動記錄與電子簽核，杜絕漏檢與紙本作業。",
+        image: "/media/m-arvr-04.webp",
+        alt: "AR 巡檢與 SOP 導引 — 作業指示疊加於視野意象",
+      },
+      {
+        title: "數位孿生 AR 可視化",
+        desc: "機台即時參數與健康狀態直接疊加於實體設備，異常熱區一眼可見，決策更快。",
+        image: "/media/m-arvr-05.webp",
+        alt: "數位孿生 AR 可視化 — 機台即時參數疊加於實體設備意象",
+      },
+    ],
+    flow: {
+      eyebrow: "Deployment",
+      title: "導入流程",
+      desc: "四個階段，從場景定義到全廠推廣，讓智慧眼鏡真正落地成為現場的日常工具。",
+      steps: [
+        "需求盤點與場景定義",
+        "硬體選型與網路環境評估",
+        "系統整合與內容製作",
+        "試點驗證與全廠推廣",
+      ],
+    },
+    cta: {
+      title: "想在您的廠區導入智慧眼鏡？",
+      desc: "告訴我們您的現場情境與痛點，由團隊評估最適合的硬體組合與導入節奏。",
+      button: "聯絡我們",
+    },
+  },
+
   contact: {
     metaTitle: "聯絡我們",
     metaDescription:
-      "聯絡倍特爾科技集團：設備採購、拆裝機運送、技術導入、人才培訓與 AI 應用詢價。{address}。",
+      "聯絡倍特爾科技：設備採購、拆裝機運送、技術導入、人才培訓與 AI 應用詢價。{address}。",
     heroEyebrow: "Contact",
     heroTitle: "聯絡我們",
     heroDesc:
@@ -401,7 +458,7 @@ export const ui: UiStrings = {
     labelAddress: "地址",
     labelPhone: "手機",
     labelEmail: "信箱",
-    mapImageAlt: "佐敦街區抽象地圖意象，標示至秀商業大廈位置",
+    mapImageAlt: "香港九龍佐敦街區入夜鳥瞰，密集樓群霓虹招牌與遠方維多利亞港天際線",
     directionsEyebrow: "Location — Jordan, Kowloon",
     directionsTitle: "交通說明",
     directionsBefore: "據點位於香港九龍佐敦，搭乘港鐵荃灣線至",

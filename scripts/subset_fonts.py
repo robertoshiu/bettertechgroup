@@ -147,16 +147,17 @@ def cjk_only(chars):
 
 any_cjk_warning = False
 for tag, label, charset in [("tc", "TC", tc), ("sc", "SC", sc), ("jp", "JP", jp)]:
-    covered = cmap_chars(outputs[(tag, "400")])
-    missing = sorted(charset - covered)
-    if missing:
-        print(f"{label} 缺字: {''.join(missing)}")
-        cjk_missing = cjk_only(set(missing))
-        if cjk_missing:
-            print(f"WARNING: {label} 缺少 CJK 字元: {''.join(sorted(cjk_missing))}")
-            any_cjk_warning = True
-    else:
-        print(f"{label} 缺字: 無")
+    for weight in ("400", "700"):
+        covered = cmap_chars(outputs[(tag, weight)])
+        missing = sorted(charset - covered)
+        if missing:
+            print(f"{label} {weight} 缺字: {''.join(missing)}")
+            cjk_missing = cjk_only(set(missing))
+            if cjk_missing:
+                print(f"WARNING: {label} {weight} 缺少 CJK 字元: {''.join(sorted(cjk_missing))}")
+                any_cjk_warning = True
+        else:
+            print(f"{label} {weight} 缺字: 無")
 
 zh_cn_required = cjk_only(read_chars([os.path.join(LOCALES_DIR, "zh-cn.ts")]))
 ja_required = cjk_only(read_chars([os.path.join(LOCALES_DIR, "ja.ts")]))
@@ -173,12 +174,19 @@ def check(label, required, covered_path):
     missing = sorted(required - cmap_chars(covered_path))
     status = "PASS" if not missing else "FAIL"
     print(f"{status}: {label}" + ("" if not missing else f"（缺字: {''.join(missing)}）"))
+    return not missing
 
 
-check("SC woff2 涵蓋 zh-cn.ts", zh_cn_required, outputs[("sc", "400")])
-check("JP woff2 涵蓋 ja.ts", ja_required, outputs[("jp", "400")])
-check("TC woff2 涵蓋 zh-TW 原始文案", zh_tw_required, outputs[("tc", "400")])
+critical_ok = True
+critical_ok &= check("SC woff2 (400) 涵蓋 zh-cn.ts", zh_cn_required, outputs[("sc", "400")])
+critical_ok &= check("SC woff2 (700) 涵蓋 zh-cn.ts", zh_cn_required, outputs[("sc", "700")])
+critical_ok &= check("JP woff2 (400) 涵蓋 ja.ts", ja_required, outputs[("jp", "400")])
+critical_ok &= check("JP woff2 (700) 涵蓋 ja.ts", ja_required, outputs[("jp", "700")])
+critical_ok &= check("TC woff2 (400) 涵蓋 zh-TW 原始文案", zh_tw_required, outputs[("tc", "400")])
+critical_ok &= check("TC woff2 (700) 涵蓋 zh-TW 原始文案", zh_tw_required, outputs[("tc", "700")])
 
 if any_cjk_warning:
     print("WARNING: 部分語系有缺字，請確認來源字型或文案。")
+if not critical_ok:
+    sys.exit(1)
 sys.exit(0)

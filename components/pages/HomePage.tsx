@@ -183,7 +183,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
               <FadeUp key={s.title}>
                 <Link
                   href={localePath(locale, "/services")}
-                  className="group block h-full rounded-xl border border-line bg-surface p-6 transition-colors hover:border-accent/50"
+                  className="group block h-full rounded-xl border border-line bg-surface p-6 transition-colors hover:border-accent/50 focus-visible:border-accent/50"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -201,7 +201,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
                   <p className="mt-2 text-sm leading-relaxed text-muted">
                     {s.desc}
                   </p>
-                  <p className="mt-4 text-sm text-accent opacity-0 transition-opacity group-hover:opacity-100">
+                  <p className="mt-4 text-sm text-accent opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
                     {ui.home.services.cardCta}
                   </p>
                 </Link>
