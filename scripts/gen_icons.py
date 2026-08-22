@@ -2,8 +2,12 @@
 與品牌圖檔（public/brand/logo-192.png、logo-512.png）。
 
 logo.png 為白底方形字標，先以「近白且近中性」遮罩去背成 RGBA（含 B/R/O 等
-字腔內的白，否則深色站台底上會發亮），再裁去透明邊界、補 4% 留白、補成
-正方形，讓各尺寸輸出構圖一致且不被裁切。iOS 圖示不吃透明，另外貼回白底。
+字腔內的白，否則深色站台底上會發亮），再裁去透明邊界、補留白、補成正方形，
+讓各尺寸輸出構圖一致且不被裁切。iOS 圖示不吃透明，另外貼回白底。
+
+favicon.ico / icon.png / apple-icon.png 只用上方的 BST 圖標（不含下方
+wordmark 文字）——瀏覽器分頁小尺寸下完整字標會糊成一團看不清楚；
+public/brand 品牌圖檔仍用完整字標（圖標＋文字）。
 """
 import os
 
@@ -17,6 +21,8 @@ BG_SAT = 12  # max−min ≤ 此值視為中性色（避免咬掉藍字與銀色
 EDGE_ERODE = 2  # 邊緣內縮 px：吃掉與白底混色的過渡像素，深色底才不會有白邊
 EDGE_FEATHER = 1.0  # 邊緣羽化半徑 px
 PAD_RATIO = 0.04  # 裁切後補回的留白比例
+MONOGRAM_PAD_RATIO = 0.06  # 圖標（不含 wordmark）裁切後補回的留白比例
+MONOGRAM_MIN_HEIGHT_RATIO = 0.45  # 圖標裁切安全下限，避免誤判分隔列
 
 
 def keyed_logo(path: str) -> Image.Image:
@@ -54,24 +60,64 @@ def resize_rgba(img: Image.Image, side: int) -> Image.Image:
     )
 
 
-def trimmed_square(img: Image.Image) -> Image.Image:
-    """依 alpha 裁去透明邊界，補 4% 留白後以透明底補成正方形。"""
+def trimmed_square(img: Image.Image, pad_ratio: float = PAD_RATIO) -> Image.Image:
+    """依 alpha 裁去透明邊界，補留白（預設 4%）後以透明底補成正方形。"""
     box = img.getchannel("A").getbbox()
     if box:
         img = img.crop(box)
-    side = max(img.size) + round(max(img.size) * PAD_RATIO) * 2
+    side = max(img.size) + round(max(img.size) * pad_ratio) * 2
     square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
     square.paste(img, ((side - img.width) // 2, (side - img.height) // 2))
     return square
 
 
+def monogram(keyed: Image.Image) -> Image.Image:
+    """從去背後的完整字標裁出上方 BST 圖標，捨棄下方的 wordmark 文字。
+
+    逐列計算 alpha>0 的像素數（列投影），在圖片垂直中點以下找出最大的一段
+    「全空列」——即圖標底部與文字頂部之間的間隔，裁去該間隔（含）以下的內容，
+    只留下圖標本身。"""
+    projection = (np.asarray(keyed.getchannel("A")) > 0).sum(axis=1)
+    h = projection.shape[0]
+    mid = h // 2
+
+    runs = []
+    start = None
+    for y in range(mid, h):
+        if projection[y] == 0:
+            if start is None:
+                start = y
+        elif start is not None:
+            runs.append((start, y))
+            start = None
+    # 若空白一路延伸到圖片底邊，start 不會被關閉、不會併入 runs——
+    # 那是文字下方的留白邊界，不是圖標與文字間的間隔，本就該排除。
+
+    if not runs:
+        raise ValueError("monogram(): 中點以下找不到圖標與文字間的空白間隔")
+
+    split_row = max(runs, key=lambda r: r[1] - r[0])[0]
+    kept_ratio = split_row / h
+    assert kept_ratio >= MONOGRAM_MIN_HEIGHT_RATIO, (
+        f"monogram(): 裁切僅保留 {kept_ratio:.1%} 高度，疑似誤判分隔列"
+        f"（split_row={split_row}）"
+    )
+    print(f"monogram(): split row = {split_row}/{h} ({kept_ratio:.1%} kept)")
+
+    return keyed.crop((0, 0, keyed.width, split_row))
+
+
 def main() -> None:
-    logo = trimmed_square(keyed_logo(SRC))
+    keyed = keyed_logo(SRC)
+    logo = trimmed_square(keyed)
+    mono = trimmed_square(monogram(keyed), pad_ratio=MONOGRAM_PAD_RATIO)
     outputs = []
 
-    # favicon.ico：16/32/48/64 px 多尺寸，各尺寸自行預乘縮放（PIL 內建縮放不預乘）
-    # 需存成 RGBA，Next.js 的 ICO 解碼器只吃 RGBA 的內嵌 PNG（RGB 會導致 build 失敗）
-    frames = [resize_rgba(logo, s) for s in (64, 48, 32, 16)]
+    # favicon.ico：16/32/48/64 px 多尺寸，改用僅圖標（無 wordmark）的裁切——
+    # 完整字標含文字在瀏覽器分頁小尺寸下會糊成一團看不清楚。
+    # 各尺寸自行預乘縮放（PIL 內建縮放不預乘），需存成 RGBA，
+    # Next.js 的 ICO 解碼器只吃 RGBA 的內嵌 PNG（RGB 會導致 build 失敗）
+    frames = [resize_rgba(mono, s) for s in (64, 48, 32, 16)]
     favicon_path = "app/favicon.ico"
     frames[0].save(
         favicon_path,
@@ -81,15 +127,15 @@ def main() -> None:
     )
     outputs.append(favicon_path)
 
-    # icon.png：192×192 透明
+    # icon.png：192×192 透明，僅圖標
     icon_path = "app/icon.png"
-    resize_rgba(logo, 192).save(icon_path, format="PNG", optimize=True)
+    resize_rgba(mono, 192).save(icon_path, format="PNG", optimize=True)
     outputs.append(icon_path)
 
-    # apple-icon.png：180×180，白底再留 8% 邊（iOS 圖示不吃透明、不裁圓角）
+    # apple-icon.png：180×180，僅圖標白底再留 10% 邊（iOS 圖示不吃透明、不裁圓角）
     apple_size = 180
-    pad = round(apple_size * 0.08)
-    inner = resize_rgba(logo, apple_size - pad * 2)
+    pad = round(apple_size * 0.10)
+    inner = resize_rgba(mono, apple_size - pad * 2)
     apple = Image.new("RGB", (apple_size, apple_size), WHITE)
     apple.paste(inner, (pad, pad), inner)
     apple_path = "app/apple-icon.png"
