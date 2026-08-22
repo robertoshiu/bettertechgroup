@@ -138,7 +138,7 @@ export interface FooterUi {
   contactTitle: string;
   /** 樣板：{year}、{company} */
   copyright: string;
-  /** 網站設計出處；公司名「顯藝科技」各語系皆維持原樣 */
+  /** 網站設計出處前綴（結尾不含公司名，公司名以顯藝科技 logo 圖片呈現） */
   credit: string;
 }
 

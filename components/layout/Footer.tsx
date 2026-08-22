@@ -85,7 +85,24 @@ export default function Footer({
             company: site.nameEn,
           })}
         </p>
-        <p className="text-xs text-muted">{ui.credit}</p>
+        <p className="flex items-center gap-2 text-xs text-muted">
+          {ui.credit}
+          <a
+            href="http://xyl.pages.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex transition-opacity hover:opacity-80"
+            aria-label="顯藝科技"
+          >
+            <Image
+              src="/brand/xyl-logo.png"
+              alt="顯藝科技"
+              width={124}
+              height={96}
+              className="h-8 w-auto rounded-md ring-1 ring-white/10"
+            />
+          </a>
+        </p>
       </div>
     </footer>
   );

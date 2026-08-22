@@ -594,7 +594,7 @@ const content: Content = {
       linksTitle: "リンク",
       contactTitle: "連絡先",
       copyright: "© {year} {company}",
-      credit: "Webデザイン：顯藝科技",
+      credit: "Webデザイン：",
     },
 
     common: {

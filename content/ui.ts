@@ -32,7 +32,7 @@ export const ui: UiStrings = {
     linksTitle: "連結",
     contactTitle: "聯絡",
     copyright: "© {year} {company}",
-    credit: "網站設計：顯藝科技",
+    credit: "網站設計：",
   },
 
   common: {
